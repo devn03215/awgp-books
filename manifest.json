@@ -225,7 +225,8 @@
       "updated_at": "2026-12-28",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "94e7b87e-2342-401b-b7af-178f1191334e",
@@ -240,7 +241,8 @@
       "updated_at": "2026-07-08",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "e6f9ce0d-5668-4e5b-bf0f-d5955477a22c",
