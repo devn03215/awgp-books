@@ -61,7 +61,12 @@
         break;
       }
     }
-    return new URL('../' + file, src || window.location.href).href;
+    var url = new URL('../' + file, src || window.location.href);
+    try {
+      var v = src ? new URL(src).searchParams.get('v') : '';
+      if (v) url.searchParams.set('v', v);
+    } catch (e) {}
+    return url.href;
   }
 
   els.back.setAttribute('href', withLang(catalogUrl('index.html')));
