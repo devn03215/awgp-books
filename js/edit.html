@@ -26,21 +26,32 @@
       background: var(--bg);
       color: var(--fg);
       line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
     }
     .bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 14px;
-      padding: 10px 16px;
+      gap: 8px 12px;
+      padding: 8px 12px;
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
+      flex: 0 0 auto;
       z-index: 2;
     }
     .bar a { color: var(--accent); font-weight: 600; text-decoration: none; }
-    .bar h1 { font-size: 1rem; margin: 0; flex: 1 1 180px; }
+    .bar h1 {
+      font-size: 1rem;
+      margin: 0;
+      flex: 1 1 140px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .lang-switcher { display: flex; gap: 6px; }
     .lang-btn {
       font-size: 12px;
@@ -92,7 +103,8 @@
       color: var(--fg);
       font-size: 14px;
     }
-    .stage { padding: 16px; max-width: 1100px; margin: 0 auto; }
+    .stage { padding: 16px; max-width: 1100px; margin: 0 auto; flex: 1; }
+    .stage[hidden] { display: none !important; }
     .progress-wrap {
       background: var(--card);
       border-radius: 12px;
@@ -114,9 +126,10 @@
     }
     .workspace {
       display: none;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 12px;
-      height: calc(100vh - 88px);
+      flex: 1 1 auto;
+      min-height: 0;
       padding: 12px;
     }
     .workspace.is-open { display: grid; }
@@ -147,9 +160,15 @@
     }
     .page-img-wrap img {
       max-width: 100%;
+      max-height: 100%;
+      width: auto;
       height: auto;
-      display: block;
+      display: none;
+      object-fit: contain;
     }
+    .page-img-wrap img.is-visible { display: block; }
+    .page-img-wrap.is-loading img { opacity: .45; }
+    img[hidden], .no-image[hidden] { display: none !important; }
     .no-image {
       color: #aaa;
       padding: 24px;
@@ -169,14 +188,6 @@
     }
     textarea:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
     .error { color: #c0392b; }
-    @media (max-width: 800px) {
-      .workspace {
-        grid-template-columns: 1fr;
-        height: auto;
-      }
-      .page-img-wrap { max-height: 42vh; }
-      textarea { min-height: 40vh; }
-    }
   </style>
 </head>
 <body>
@@ -185,13 +196,13 @@
     <h1 id="book-title" data-i18n="edit.loadingTitle">Loading…</h1>
     <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language"></div>
     <div class="nav">
-      <button type="button" class="btn btn-secondary" id="prev-btn" data-i18n="edit.prev">Previous</button>
+      <button type="button" class="btn btn-secondary" id="prev-btn" data-i18n="edit.prev" disabled>Previous</button>
       <span id="page-label" class="status-line"></span>
-      <button type="button" class="btn btn-secondary" id="next-btn" data-i18n="edit.next">Next</button>
+      <button type="button" class="btn btn-secondary" id="next-btn" data-i18n="edit.next" disabled>Next</button>
     </div>
     <div class="submit-row">
       <input id="volunteer-name" type="text" maxlength="120" autocomplete="name" data-i18n-placeholder="table.yourName" placeholder="Your name" />
-      <button type="button" class="btn" id="submit-btn" data-i18n="edit.submit">Submit corrected</button>
+      <button type="button" class="btn" id="submit-btn" data-i18n="edit.submit" disabled>Submit corrected</button>
     </div>
     <span id="save-status" class="status-line"></span>
   </div>
@@ -223,6 +234,6 @@
   <script src="locales/gu.js"></script>
   <script src="locales/mr.js"></script>
   <script src="i18n.js"></script>
-  <script src="ocr-editor.js"></script>
+  <script src="ocr-editor.js?v=2026-12-28-side-by-side"></script>
 </body>
 </html>

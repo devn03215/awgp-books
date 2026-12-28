@@ -137,49 +137,59 @@
   }
 
   function pageImageEntry(pageNum) {
-    var padded = String(pageNum).padStart(3, '0');
-    var re = new RegExp('(?:^|/)pages/page_0*' + pageNum + '\\.(png|jpe?g|webp)$', 'i');
-    var rePad = new RegExp('(?:^|/)pages/page_' + padded + '\\.(png|jpe?g|webp)$', 'i');
-    return (
-      findZipEntry(zip, function (path) { return rePad.test(path) || re.test(path); })
-    );
+    return findZipEntry(zip, function (path, base) {
+      var m = base.match(/^page_0*(\d+)\.(png|jpe?g|webp)$/i);
+      if (!m || Number(m[1]) !== pageNum) return false;
+      return /(?:^|\/)pages\//i.test(path);
+    });
   }
 
   function showPage(index) {
     if (!pages.length) return;
     current = Math.max(0, Math.min(index, pages.length - 1));
     var page = pages[current];
+    var wrap = els.img.parentElement;
     els.text.value = page.text;
     els.pageLabel.textContent = t('edit.pageOf')
       .replace('__PAGE__', String(page.n))
       .replace('__TOTAL__', String(pages.length));
     els.prev.disabled = current === 0;
     els.next.disabled = current === pages.length - 1;
-    els.img.hidden = true;
+    els.submit.disabled = false;
     els.noImage.hidden = true;
-    els.img.removeAttribute('src');
 
     var entry = pageImageEntry(page.n);
     if (!entry) {
+      if (wrap) wrap.classList.remove('is-loading');
+      els.img.classList.remove('is-visible');
+      els.img.removeAttribute('src');
       els.noImage.hidden = false;
       return;
     }
     var cacheKey = String(page.n);
     var apply = function (url) {
+      if (wrap) wrap.classList.remove('is-loading');
       els.img.src = url;
       els.img.alt = t('edit.scanAlt').replace('__PAGE__', String(page.n));
+      els.img.classList.add('is-visible');
       els.img.hidden = false;
+      els.noImage.hidden = true;
     };
     if (blobUrls[cacheKey]) {
       apply(blobUrls[cacheKey]);
       return;
     }
+    if (wrap) wrap.classList.add('is-loading');
     entry.async('blob').then(function (blob) {
       var url = URL.createObjectURL(blob);
       blobUrls[cacheKey] = url;
       if (pages[current] && pages[current].n === page.n) apply(url);
     }).catch(function () {
-      if (pages[current] && pages[current].n === page.n) els.noImage.hidden = false;
+      if (!(pages[current] && pages[current].n === page.n)) return;
+      if (wrap) wrap.classList.remove('is-loading');
+      els.img.classList.remove('is-visible');
+      els.img.removeAttribute('src');
+      els.noImage.hidden = false;
     });
   }
 
@@ -229,6 +239,7 @@
   }
 
   function submitCorrected() {
+    if (!pages.length) return;
     var name = (els.name.value || '').trim();
     if (name.length < 2) {
       setStatus(t('msg.nameShort'), 'error');
@@ -277,22 +288,25 @@
 
   function bind() {
     els.prev.addEventListener('click', function () {
+      if (!pages.length || els.prev.disabled) return;
       pages[current].text = els.text.value;
       showPage(current - 1);
     });
     els.next.addEventListener('click', function () {
+      if (!pages.length || els.next.disabled) return;
       pages[current].text = els.text.value;
       showPage(current + 1);
     });
     els.text.addEventListener('input', function () {
+      if (!pages.length) return;
       pages[current].text = els.text.value;
       scheduleSave();
     });
     els.submit.addEventListener('click', submitCorrected);
     window.addEventListener('keydown', function (ev) {
-      if (ev.target === els.text) return;
-      if (ev.key === 'ArrowLeft') els.prev.click();
-      if (ev.key === 'ArrowRight') els.next.click();
+      if (!pages.length || ev.target === els.text) return;
+      if (ev.key === 'ArrowLeft' && !els.prev.disabled) els.prev.click();
+      if (ev.key === 'ArrowRight' && !els.next.disabled) els.next.click();
     });
     window.addEventListener('beforeunload', function (ev) {
       if (!dirty) return;
