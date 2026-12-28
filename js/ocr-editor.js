@@ -75,6 +75,22 @@
     return (els.name.value || '').trim();
   }
 
+  function packageVersion() {
+    if (!book || !book.download_url) return '';
+    try {
+      return new URL(book.download_url, window.location.href).searchParams.get('v') || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function savedMatchesPackage(saved) {
+    if (!saved) return false;
+    var v = packageVersion();
+    if (!v) return true;
+    return saved.zipV === v;
+  }
+
   function draftKey() {
     return 'awgp-ocr-edit:' + bookId;
   }
@@ -112,6 +128,7 @@
         reviewed: reviewedList(),
         lastPage: pages[current] ? pages[current].n : 1,
         name: volunteerName(),
+        zipV: packageVersion(),
         at: Date.now()
       }));
       var name = volunteerName();
@@ -182,6 +199,7 @@
     form.append('submitted_by', name);
     form.append('last_page', String(pageN));
     form.append('reviewed', JSON.stringify(reviewedList()));
+    form.append('zip_v', packageVersion());
     form.append('file', file, 'ocr-in-progress.txt');
     cloudSaveChain = cloudSaveChain.then(function () {
       return postForm(form).then(function () {
@@ -581,16 +599,18 @@
       var restored = false;
       var startPage = 1;
 
-      if (cloud && cloud.text) {
+      var cloudOk = !!(cloud && cloud.text && savedMatchesPackage(cloud));
+      var localOk = !!(local && local.pages && savedMatchesPackage(local));
+      if (cloudOk) {
         restored = applyParsedPages(parsePages(cloud.text)) || restored;
         applyReviewed(cloud.reviewed);
         if (cloud.last_page) startPage = Number(cloud.last_page) || startPage;
       }
-      if (local && local.pages && (!cloudAt || localAt >= cloudAt)) {
+      if (localOk && (!cloudOk || localAt >= cloudAt)) {
         restored = applyPageMap(local.pages) || restored;
         if (local.lastPage) startPage = Number(local.lastPage) || startPage;
       }
-      if (local && local.reviewed) applyReviewed(local.reviewed);
+      if (localOk && local.reviewed) applyReviewed(local.reviewed);
 
       restoreName(local, cloud);
       els.stage.hidden = true;
