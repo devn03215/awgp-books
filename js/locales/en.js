@@ -11,7 +11,7 @@ window.AWGP_BOOKS_I18N.en = {
   steps: {
     title: 'How to help',
     li1Html: 'Pick a book with status <em>Needs review</em> — enter your name under <strong>Picked up by</strong> and click <strong>Save</strong> so others know you are working on it.',
-    li2Html: 'Download the book zip (contains page images + <span class="mono">ocr-draft.txt</span>), or use <strong>Edit online</strong> on the two sample books.',
+    li2Html: 'Download the book zip (contains page images + <span class="mono">ocr-draft.txt</span>), or use <strong>Edit online</strong> on the sample books (badge: Online editor sample).',
     li3: 'Open images alongside the draft text and fix OCR mistakes.',
     li4Html: 'Keep page markers exactly: <span class="mono">===== PAGE N =====</span>',
     li5Html: 'Fix the text (see <strong>Help</strong> below for Gujarati / Hindi / Marathi — no install needed).',
@@ -132,7 +132,7 @@ window.AWGP_BOOKS_I18N.en = {
     ready: 'Fix this page, then Next. Submit the book when every page is checked.',
     missingBook: 'Missing book id. Open this page from the volunteer list.',
     bookNotFound: 'That book is not on the volunteer list.',
-    notEnabled: 'Online editing is only on for two sample books right now.',
+    notEnabled: 'Online editing is only on for the sample books marked on the volunteer list.',
     noDraft: 'This zip has no ocr-draft.txt.',
     zipHttpFailed: 'Could not download the package (HTTP __STATUS__).',
     loadFailed: 'Could not open this book for online editing.',

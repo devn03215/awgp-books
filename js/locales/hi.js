@@ -11,7 +11,7 @@ window.AWGP_BOOKS_I18N.hi = {
   steps: {
     title: 'कैसे मदद करें',
     li1Html: 'स्थिति <em>Needs review</em> वाली पुस्तक चुनें — <strong>Picked up by</strong> में अपना नाम लिखें और <strong>Save</strong> पर क्लिक करें ताकि अन्य जान सकें कि आप इस पर काम कर रहे हैं।',
-    li2Html: 'पुस्तक का zip डाउनलोड करें (पेज छवियाँ + <span class="mono">ocr-draft.txt</span>), या दो नमूना पुस्तकों पर <strong>Edit online</strong> का उपयोग करें।',
+    li2Html: 'पुस्तक का zip डाउनलोड करें (पेज छवियाँ + <span class="mono">ocr-draft.txt</span>), या नमूना पुस्तकों पर <strong>Edit online</strong> का उपयोग करें।',
     li3: 'छवियाँ और ड्राफ्ट टेक्स्ट साथ खोलें और OCR की गलतियाँ सुधारें।',
     li4Html: 'पेज मार्कर बिल्कुल ऐसे ही रखें: <span class="mono">===== PAGE N =====</span>',
     li5Html: 'टेक्स्ट सुधारें (गुजराती / हिन्दी / मराठी के लिए नीचे <strong>Help</strong> देखें — कुछ इंस्टॉल करने की ज़रूरत नहीं)।',
@@ -132,7 +132,7 @@ window.AWGP_BOOKS_I18N.hi = {
     ready: 'इस पृष्ठ को सुधारें, फिर अगला। हर पृष्ठ के बाद पूरी पुस्तक जमा करें।',
     missingBook: 'पुस्तक id नहीं है। स्वयंसेवी सूची से यह पृष्ठ खोलें।',
     bookNotFound: 'यह पुस्तक सूची में नहीं है।',
-    notEnabled: 'ऑनलाइन सुधार अभी केवल दो नमूना पुस्तकों पर है।',
+    notEnabled: 'ऑनलाइन सुधार अभी केवल सूची में चिह्नित नमूना पुस्तकों पर है।',
     noDraft: 'इस zip में ocr-draft.txt नहीं है।',
     zipHttpFailed: 'पैकेज डाउनलोड नहीं हुआ (HTTP __STATUS__).',
     loadFailed: 'यह पुस्तक ऑनलाइन नहीं खुल सकी।',

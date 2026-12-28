@@ -242,7 +242,7 @@
       "assigned_to": null,
       "claimed_at": null,
       "completed_at": null,
-      "edit_online": true
+      "edit_online": false
     },
     {
       "id": "e6f9ce0d-5668-4e5b-bf0f-d5955477a22c",
@@ -326,6 +326,7 @@
       "language": "english",
       "pages": 37,
       "status": "needs_review",
+      "edit_online": true,
       "zip_name": "ENGP0810-determination-paves-the-way-to-success-xxyyyy.zip",
       "storage_path": "english/ENGP0810-determination-paves-the-way-to-success-xxyyyy.zip",
       "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/english/ENGP0810-determination-paves-the-way-to-success-xxyyyy.zip?v=2026-07-08-15-10-43",
@@ -386,6 +387,7 @@
       "language": "gujarati",
       "pages": 33,
       "status": "needs_review",
+      "edit_online": true,
       "zip_name": "GUJR0441-gayatrini-panchvidhi-dainik-sadhana-xxyyyy.zip",
       "storage_path": "gujarati/GUJR0441-gayatrini-panchvidhi-dainik-sadhana-xxyyyy.zip",
       "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/gujarati/GUJR0441-gayatrini-panchvidhi-dainik-sadhana-xxyyyy.zip?v=2026-07-08-15-10-43",
@@ -855,6 +857,7 @@
       "language": "hindi",
       "pages": 35,
       "status": "needs_review",
+      "edit_online": true,
       "zip_name": "HINR0812-manhsthiti-badale-to-paristhiti-badale-re2014.zip",
       "storage_path": "hindi/HINR0812-manhsthiti-badale-to-paristhiti-badale-re2014.zip",
       "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/hindi/HINR0812-manhsthiti-badale-to-paristhiti-badale-re2014.zip?v=2026-10-21-01-51-58",
@@ -1050,6 +1053,7 @@
       "language": "marathi",
       "pages": 37,
       "status": "needs_review",
+      "edit_online": true,
       "zip_name": "MRTR0898-navasrujana-nimitt-mahakalachi-tayari-xx2010.zip",
       "storage_path": "marathi/MRTR0898-navasrujana-nimitt-mahakalachi-tayari-xx2010.zip",
       "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/marathi/MRTR0898-navasrujana-nimitt-mahakalachi-tayari-xx2010.zip?v=2026-07-08-15-10-43",

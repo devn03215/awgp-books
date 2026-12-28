@@ -400,7 +400,7 @@
       <strong data-i18n="steps.title">How to help</strong>
       <ol>
         <li data-i18n-html="steps.li1Html">Pick a book with status <em>Needs review</em> — enter your name under <strong>Picked up by</strong> and click <strong>Save</strong> so others know you are working on it.</li>
-        <li data-i18n-html="steps.li2Html">Download the book zip (contains page images + <span class="mono">ocr-draft.txt</span>), or use <strong>Edit online</strong> on the two sample books.</li>
+        <li data-i18n-html="steps.li2Html">Download the book zip (contains page images + <span class="mono">ocr-draft.txt</span>), or use <strong>Edit online</strong> on the sample books.</li>
         <li data-i18n="steps.li3">Open images alongside the draft text and fix OCR mistakes.</li>
         <li data-i18n-html="steps.li4Html">Keep page markers exactly: <span class="mono">===== PAGE N =====</span></li>
         <li data-i18n-html="steps.li5Html">Fix the text (see <strong>Help</strong> below for Gujarati / Hindi / Marathi — no install needed).</li>
@@ -881,7 +881,7 @@
             if (!r.ok) throw new Error(t('msg.configMissing'));
             return r.json();
           }),
-          fetch('manifest.json?v=2026-12-28-hide-mixed', { cache: 'no-store' }).then(function (r) {
+          fetch('manifest.json?v=2026-12-28-samples', { cache: 'no-store' }).then(function (r) {
             if (!r.ok) throw new Error(t('msg.manifestMissing'));
             return r.json();
           })
