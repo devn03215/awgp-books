@@ -126,6 +126,7 @@
   }
 
   function progressStatus(kind) {
+    updatePageLabel();
     var done = reviewedCount();
     var total = pages.length;
     var pageN = pages[current] ? pages[current].n : 1;
