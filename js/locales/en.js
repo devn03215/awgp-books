@@ -135,6 +135,12 @@ window.AWGP_BOOKS_I18N.en = {
     notEnabled: 'Online editing is only on for two sample books right now.',
     noDraft: 'This zip has no ocr-draft.txt.',
     zipHttpFailed: 'Could not download the package (HTTP __STATUS__).',
-    loadFailed: 'Could not open this book for online editing.'
+    loadFailed: 'Could not open this book for online editing.',
+    translitLabel: 'Type as',
+    translitOn: 'English letters → __LANG__',
+    translitOff: 'Type __LANG__ directly',
+    translitHintOn: 'Type the word in English letters, then space — it becomes __LANG__.',
+    translitHintOff: 'ABC = English. Choose Hindi, Gujarati, or Marathi to type in English letters.',
+    translitUnavailable: 'Could not load typing help. Use your phone or Windows keyboard for this language.'
   }
 };

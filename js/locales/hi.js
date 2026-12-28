@@ -135,6 +135,12 @@ window.AWGP_BOOKS_I18N.hi = {
     notEnabled: 'ऑनलाइन सुधार अभी केवल दो नमूना पुस्तकों पर है।',
     noDraft: 'इस zip में ocr-draft.txt नहीं है।',
     zipHttpFailed: 'पैकेज डाउनलोड नहीं हुआ (HTTP __STATUS__).',
-    loadFailed: 'यह पुस्तक ऑनलाइन नहीं खुल सकी।'
+    loadFailed: 'यह पुस्तक ऑनलाइन नहीं खुल सकी।',
+    translitLabel: 'टाइप',
+    translitOn: 'अंग्रेज़ी अक्षर → __LANG__',
+    translitOff: 'सीधे __LANG__ लिखें',
+    translitHintOn: 'शब्द अंग्रेज़ी अक्षरों में लिखें, फिर स्पेस — __LANG__ बन जाएगा।',
+    translitHintOff: 'ABC = अंग्रेज़ी। हिन्दी, गुजराती या मराठी चुनें तो अंग्रेज़ी अक्षर से लिखें।',
+    translitUnavailable: 'टाइप मदद नहीं खुली। इस भाषा के लिए फ़ोन या Windows कीबोर्ड इस्तेमाल करें।'
   }
 };

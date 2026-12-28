@@ -150,6 +150,39 @@
       padding: 8px 12px;
       border-bottom: 1px solid var(--border);
     }
+    .pane-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .translit-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .translit-wrap[hidden] { display: none !important; }
+    .translit-wrap select {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+    }
+    .translit-hint {
+      margin: 0;
+      padding: 0 12px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .translit-hint[hidden] { display: none !important; }
     .page-img-wrap {
       flex: 1;
       overflow: auto;
@@ -180,8 +213,8 @@
       border: none;
       resize: none;
       padding: 14px;
-      font-size: 16px;
-      line-height: 1.6;
+      font-size: 18px;
+      line-height: 1.65;
       background: var(--card);
       color: var(--fg);
       font-family: "Noto Sans Devanagari", "Noto Sans Gujarati", ui-sans-serif, sans-serif;
@@ -223,17 +256,29 @@
       </div>
     </section>
     <section class="pane">
-      <div class="pane-label" data-i18n="edit.textLabel">Text (keep page markers when submitting)</div>
-      <textarea id="page-text" spellcheck="false"></textarea>
+      <div class="pane-label pane-label-row">
+        <span data-i18n="edit.textLabel">Text for this page</span>
+        <label class="translit-wrap" id="translit-wrap" hidden>
+          <span data-i18n="edit.translitLabel">Type as</span>
+          <select id="translit-lang" aria-label="Typing language">
+            <option value="">ABC</option>
+            <option value="hi">हिन्दी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </label>
+      </div>
+      <p id="translit-hint" class="translit-hint" hidden></p>
+      <textarea id="page-text" spellcheck="false" lang="en" autocapitalize="off" autocomplete="off"></textarea>
     </section>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="locales/en.js?v=2026-12-28-page-save"></script>
-  <script src="locales/hi.js?v=2026-12-28-page-save"></script>
-  <script src="locales/gu.js?v=2026-12-28-page-save"></script>
-  <script src="locales/mr.js?v=2026-12-28-page-save"></script>
-  <script src="i18n.js?v=2026-12-28-page-save"></script>
-  <script src="ocr-editor.js?v=2026-12-28-hide-mixed"></script>
+  <script src="locales/en.js?v=2026-12-28-translit"></script>
+  <script src="locales/hi.js?v=2026-12-28-translit"></script>
+  <script src="locales/gu.js?v=2026-12-28-translit"></script>
+  <script src="locales/mr.js?v=2026-12-28-translit"></script>
+  <script src="i18n.js?v=2026-12-28-translit"></script>
+  <script src="ocr-editor.js?v=2026-12-28-translit"></script>
 </body>
 </html>

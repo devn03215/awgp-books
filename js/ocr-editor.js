@@ -49,8 +49,15 @@
     next: document.getElementById('next-btn'),
     name: document.getElementById('volunteer-name'),
     submit: document.getElementById('submit-btn'),
-    status: document.getElementById('save-status')
+    status: document.getElementById('save-status'),
+    translitWrap: document.getElementById('translit-wrap'),
+    translitLang: document.getElementById('translit-lang'),
+    translitHint: document.getElementById('translit-hint')
   };
+
+  var TRANSLIT_KEY = 'awgp-ocr-translit-lang';
+  var translitControl = null;
+  var translitCode = '';
 
   function catalogUrl(file) {
     var scripts = document.getElementsByTagName('script');
@@ -78,6 +85,134 @@
 
   function volunteerName() {
     return (els.name.value || '').trim();
+  }
+
+  function bookInputLang() {
+    var lang = String((book && book.language) || '').toLowerCase();
+    if (lang === 'hindi' || lang === 'hi') return 'hi';
+    if (lang === 'gujarati' || lang === 'gu') return 'gu';
+    if (lang === 'marathi' || lang === 'mr') return 'mr';
+    return '';
+  }
+
+  function inputLangLabel(code) {
+    if (code === 'hi') return t('lang.hindi', 'Hindi');
+    if (code === 'gu') return t('lang.gujarati', 'Gujarati');
+    if (code === 'mr') return t('lang.marathi', 'Marathi');
+    return code;
+  }
+
+  function googleDestCode(code) {
+    if (!window.google || !google.elements || !google.elements.transliteration) return null;
+    var C = google.elements.transliteration.LanguageCode;
+    if (code === 'hi') return C.HINDI;
+    if (code === 'gu') return C.GUJARATI;
+    if (code === 'mr') return C.MARATHI;
+    return null;
+  }
+
+  function loadGoogleTransliteration() {
+    return new Promise(function (resolve, reject) {
+      if (window.google && google.elements && google.elements.transliteration) {
+        resolve();
+        return;
+      }
+      var autoload = encodeURIComponent(JSON.stringify({
+        modules: [{ name: 'elements', version: '1', packages: ['transliteration'] }]
+      }));
+      var s = document.createElement('script');
+      s.src = 'https://www.google.com/jsapi?autoload=' + autoload;
+      s.async = true;
+      s.onerror = function () { reject(new Error('jsapi')); };
+      var tries = 0;
+      s.onload = function () {
+        function wait() {
+          if (window.google && google.elements && google.elements.transliteration) {
+            resolve();
+            return;
+          }
+          tries += 1;
+          if (tries > 40) {
+            reject(new Error('jsapi'));
+            return;
+          }
+          setTimeout(wait, 50);
+        }
+        wait();
+      };
+      document.head.appendChild(s);
+    });
+  }
+
+  function currentTranslitCode() {
+    return (els.translitLang && els.translitLang.value) || translitCode || '';
+  }
+
+  function applyTranslitState() {
+    var code = currentTranslitCode();
+    translitCode = code;
+    els.text.setAttribute('lang', code || 'en');
+    if (els.translitWrap) els.translitWrap.hidden = false;
+    if (els.translitHint) {
+      els.translitHint.hidden = false;
+      if (!code) {
+        els.translitHint.textContent = t('edit.translitHintOff').replace('__LANG__', t('lang.hindi', 'Hindi'));
+      } else {
+        els.translitHint.textContent = t('edit.translitHintOn').replace('__LANG__', inputLangLabel(code));
+      }
+    }
+    if (!translitControl) return;
+    var dest = googleDestCode(code);
+    if (!code || !dest) {
+      translitControl.disableTransliteration();
+      return;
+    }
+    try {
+      translitControl.setLanguagePair(
+        google.elements.transliteration.LanguageCode.ENGLISH,
+        dest
+      );
+    } catch (e) {}
+    translitControl.enableTransliteration();
+  }
+
+  function ensureTranslitControl(code) {
+    if (!code) {
+      applyTranslitState();
+      return Promise.resolve();
+    }
+    return loadGoogleTransliteration().then(function () {
+      var dest = googleDestCode(code);
+      if (!dest) return;
+      if (!translitControl) {
+        translitControl = new google.elements.transliteration.TransliterationControl({
+          sourceLanguage: google.elements.transliteration.LanguageCode.ENGLISH,
+          destinationLanguage: [dest],
+          transliterationEnabled: true,
+          shortcutKey: 'ctrl+g'
+        });
+        translitControl.makeTransliteratable(['page-text']);
+      }
+      applyTranslitState();
+    }).catch(function () {
+      if (els.translitHint) {
+        els.translitHint.hidden = false;
+        els.translitHint.textContent = t('edit.translitUnavailable');
+      }
+    });
+  }
+
+  function setupTransliteration() {
+    translitCode = bookInputLang();
+    try {
+      var stored = localStorage.getItem(TRANSLIT_KEY);
+      if (stored === 'hi' || stored === 'gu' || stored === 'mr' || stored === '') {
+        translitCode = stored;
+      }
+    } catch (e) {}
+    if (els.translitLang) els.translitLang.value = translitCode;
+    applyTranslitState();
+    return ensureTranslitControl(translitCode);
   }
 
   function packageVersion() {
@@ -509,16 +644,32 @@
       pages[current].text = els.text.value;
       scheduleSave();
     });
+    els.text.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' || !(ev.ctrlKey || ev.metaKey)) return;
+      ev.preventDefault();
+      if (!pages.length || els.next.disabled) return;
+      goToPage(current + 1);
+    });
     els.name.addEventListener('change', function () {
       persistDraft();
       if (volunteerName().length >= 2 && pages.length) saveCloud();
     });
     els.submit.addEventListener('click', submitCorrected);
     window.addEventListener('keydown', function (ev) {
-      if (!pages.length || ev.target === els.text || ev.target === els.name) return;
+      if (!pages.length) return;
+      if (ev.target === els.name) return;
+      if (ev.target === els.text && (ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') return;
+      if (ev.target === els.text) return;
       if (ev.key === 'ArrowLeft' && !els.prev.disabled) els.prev.click();
       if (ev.key === 'ArrowRight' && !els.next.disabled) els.next.click();
     });
+    if (els.translitLang) {
+      els.translitLang.addEventListener('change', function () {
+        translitCode = els.translitLang.value;
+        try { localStorage.setItem(TRANSLIT_KEY, translitCode); } catch (e) {}
+        ensureTranslitControl(translitCode);
+      });
+    }
     window.addEventListener('beforeunload', function (ev) {
       if (!pages.length) return;
       persistDraft();
@@ -573,6 +724,7 @@
       if (!book.edit_online) throw new Error(t('edit.notEnabled'));
       els.title.textContent = (book.title || '').replace(/^[A-Z]{3,7}\d{2,4}\s+/, '') || book.title;
       setProgress(0.02, t('edit.loadingPackage'));
+      setupTransliteration();
       return fetchZip(book.download_url, function (frac) {
         setProgress(0.05 + frac * 0.7, t('edit.downloading').replace('__PCT__', String(Math.round(frac * 100))));
       });

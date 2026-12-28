@@ -135,6 +135,12 @@ window.AWGP_BOOKS_I18N.gu = {
     notEnabled: 'ઑનલાઇન સુધારો હાલ ફક્ત બે નમૂના પુસ્તકો પર છે।',
     noDraft: 'આ zipમાં ocr-draft.txt નથી।',
     zipHttpFailed: 'પેકેજ ડાઉનલોડ ન થયું (HTTP __STATUS__).',
-    loadFailed: 'આ પુસ્તક ઑનલાઇન ન ખુલી શક્યું।'
+    loadFailed: 'આ પુસ્તક ઑનલાઇન ન ખુલી શક્યું।',
+    translitLabel: 'લખો',
+    translitOn: 'અંગ્રેજી અક્ષર → __LANG__',
+    translitOff: 'સીધા __LANG__ લખો',
+    translitHintOn: 'શબ્દ અંગ્રેજી અક્ષરમાં લખો, પછી સ્પેસ — __LANG__ થશે.',
+    translitHintOff: 'ABC = અંગ્રેજી. હિન્દી, ગુજરાતી કે મરાઠી પસંદ કરો તો અંગ્રેજી અક્ષરથી લખો.',
+    translitUnavailable: 'લખવાની મદદ ન ખુલી. આ ભાષા માટે ફોન અથવા Windows કીબોર્ડ વાપરો.'
   }
 };

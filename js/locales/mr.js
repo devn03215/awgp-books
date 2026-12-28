@@ -135,6 +135,12 @@ window.AWGP_BOOKS_I18N.mr = {
     notEnabled: 'ऑनलाइन दुरुस्ती सध्या फक्त दोन नमुना पुस्तकांवर आहे।',
     noDraft: 'या zipमध्ये ocr-draft.txt नाही।',
     zipHttpFailed: 'पॅकेज डाउनलोड झाले नाही (HTTP __STATUS__).',
-    loadFailed: 'हे पुस्तक ऑनलाइन उघडता आले नाही।'
+    loadFailed: 'हे पुस्तक ऑनलाइन उघडता आले नाही।',
+    translitLabel: 'लिहा',
+    translitOn: 'इंग्रजी अक्षरे → __LANG__',
+    translitOff: 'थेट __LANG__ लिहा',
+    translitHintOn: 'शब्द इंग्रजी अक्षरांत लिहा, मग स्पेस — __LANG__ होईल.',
+    translitHintOff: 'ABC = इंग्रजी. हिंदी, गुजराती किंवा मराठी निवडा तर इंग्रजी अक्षरांत लिहा.',
+    translitUnavailable: 'टायपिंग मदत उघडली नाही. या भाषेसाठी फोन किंवा Windows कीबोर्ड वापरा.'
   }
 };
