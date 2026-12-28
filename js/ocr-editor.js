@@ -1,5 +1,5 @@
 /**
- * In-browser OCR review: load volunteer zip, edit one page at a time, submit ocr-corrected.txt.
+ * In-browser OCR review: page-wise cloud save, resume later, submit whole book once.
  */
 (function () {
   function t(key, fallback) {
@@ -28,7 +28,11 @@
   var current = 0;
   var blobUrls = {};
   var saveTimer = 0;
+  var cloudTimer = 0;
   var dirty = false;
+  var reviewed = {};
+  var cloudSaveChain = Promise.resolve();
+  var NAME_KEY = 'awgp-ocr-volunteer-name';
 
   var els = {
     title: document.getElementById('book-title'),
@@ -67,25 +71,154 @@
     els.status.className = 'status-line' + (kind ? ' ' + kind : '');
   }
 
+  function volunteerName() {
+    return (els.name.value || '').trim();
+  }
+
   function draftKey() {
     return 'awgp-ocr-edit:' + bookId;
   }
 
+  function reviewedList() {
+    return Object.keys(reviewed)
+      .map(function (k) { return Number(k); })
+      .filter(function (n) { return n > 0; })
+      .sort(function (a, b) { return a - b; });
+  }
+
+  function reviewedCount() {
+    return reviewedList().length;
+  }
+
+  function markReviewed(pageNum) {
+    if (pageNum) reviewed[String(pageNum)] = true;
+  }
+
+  function applyReviewed(list) {
+    if (!list || !list.length) return;
+    list.forEach(function (n) {
+      var num = Number(n);
+      if (num > 0) reviewed[String(num)] = true;
+    });
+  }
+
   function persistDraft() {
     try {
+      if (pages[current]) pages[current].text = els.text.value;
       var body = {};
       pages.forEach(function (p) { body[String(p.n)] = p.text; });
-      localStorage.setItem(draftKey(), JSON.stringify({ pages: body, at: Date.now() }));
-      setStatus(t('edit.draftSaved'), 'ok');
+      localStorage.setItem(draftKey(), JSON.stringify({
+        pages: body,
+        reviewed: reviewedList(),
+        lastPage: pages[current] ? pages[current].n : 1,
+        name: volunteerName(),
+        at: Date.now()
+      }));
+      var name = volunteerName();
+      if (name.length >= 2) {
+        try { localStorage.setItem(NAME_KEY, name); } catch (e2) {}
+      }
+      return true;
     } catch (e) {
       setStatus(t('edit.draftSaveFailed'), 'error');
+      return false;
     }
+  }
+
+  function progressStatus(kind) {
+    var done = reviewedCount();
+    var total = pages.length;
+    var pageN = pages[current] ? pages[current].n : 1;
+    if (volunteerName().length < 2) {
+      setStatus(t('edit.enterNameToCloud'), kind || '');
+      return;
+    }
+    setStatus(
+      t('edit.pageSavedCloud')
+        .replace('__PAGE__', String(pageN))
+        .replace('__DONE__', String(done))
+        .replace('__TOTAL__', String(total)),
+      kind || 'ok'
+    );
+  }
+
+  function authHeaders() {
+    return {
+      apikey: config.supabaseAnonKey,
+      Authorization: 'Bearer ' + config.supabaseAnonKey
+    };
+  }
+
+  function postForm(form) {
+    return fetch(config.submitOcrCorrectedUrl, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: form
+    }).then(function (r) {
+      return r.json().then(function (body) {
+        if (!r.ok) throw new Error(body.error || t('msg.uploadHttpFailed').replace('__STATUS__', String(r.status)));
+        return body;
+      });
+    });
+  }
+
+  function saveCloud() {
+    if (!pages.length || !config || !config.submitOcrCorrectedUrl) return Promise.resolve();
+    if (volunteerName().length < 2) {
+      persistDraft();
+      progressStatus();
+      return Promise.resolve();
+    }
+    persistDraft();
+    var name = volunteerName();
+    var pageN = pages[current] ? pages[current].n : 1;
+    markReviewed(pageN);
+    var blob = new Blob([joinPages()], { type: 'text/plain;charset=utf-8' });
+    var file = new File([blob], 'ocr-in-progress.txt', { type: 'text/plain' });
+    var form = new FormData();
+    form.append('stage', 'progress');
+    form.append('book_id', bookId);
+    form.append('submitted_by', name);
+    form.append('last_page', String(pageN));
+    form.append('reviewed', JSON.stringify(reviewedList()));
+    form.append('file', file, 'ocr-in-progress.txt');
+    cloudSaveChain = cloudSaveChain.then(function () {
+      return postForm(form).then(function () {
+        dirty = false;
+        progressStatus('ok');
+      }).catch(function () {
+        setStatus(t('edit.cloudSaveFailed'), 'error');
+      });
+    });
+    return cloudSaveChain;
   }
 
   function scheduleSave() {
     dirty = true;
+    if (pages[current]) markReviewed(pages[current].n);
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(persistDraft, 400);
+    saveTimer = setTimeout(function () {
+      persistDraft();
+      progressStatus();
+    }, 400);
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(function () { saveCloud(); }, 1500);
+  }
+
+  function fetchProgress() {
+    if (!config || !config.submitOcrCorrectedUrl) return Promise.resolve(null);
+    var url = config.submitOcrCorrectedUrl +
+      (config.submitOcrCorrectedUrl.indexOf('?') >= 0 ? '&' : '?') +
+      'book_id=' + encodeURIComponent(bookId);
+    return fetch(url, { cache: 'no-store', headers: authHeaders() })
+      .then(function (r) {
+        if (r.status === 404) return null;
+        return r.json().then(function (body) {
+          if (!r.ok) return null;
+          return body && body.progress ? body.progress : null;
+        });
+      })
+      .catch(function () { return null; });
   }
 
   function parsePages(text) {
@@ -118,6 +251,33 @@
       .join('\n');
   }
 
+  function applyPageMap(map) {
+    if (!map) return false;
+    var changed = false;
+    pages.forEach(function (p) {
+      var key = String(p.n);
+      if (Object.prototype.hasOwnProperty.call(map, key)) {
+        p.text = map[key];
+        changed = true;
+      }
+    });
+    return changed;
+  }
+
+  function applyParsedPages(list) {
+    if (!list || !list.length) return false;
+    var map = {};
+    list.forEach(function (p) { map[String(p.n)] = p.text; });
+    return applyPageMap(map);
+  }
+
+  function pageIndexForNumber(n) {
+    for (var i = 0; i < pages.length; i++) {
+      if (pages[i].n === n) return i;
+    }
+    return 0;
+  }
+
   function findZipEntry(zipFile, matcher) {
     var names = Object.keys(zipFile.files);
     for (var i = 0; i < names.length; i++) {
@@ -144,15 +304,25 @@
     });
   }
 
+  function updatePageLabel() {
+    if (!pages.length) return;
+    var page = pages[current];
+    els.pageLabel.textContent = t('edit.pageOf')
+      .replace('__PAGE__', String(page.n))
+      .replace('__TOTAL__', String(pages.length)) +
+      ' · ' +
+      t('edit.checkedOf')
+        .replace('__DONE__', String(reviewedCount()))
+        .replace('__TOTAL__', String(pages.length));
+  }
+
   function showPage(index) {
     if (!pages.length) return;
     current = Math.max(0, Math.min(index, pages.length - 1));
     var page = pages[current];
     var wrap = els.img.parentElement;
     els.text.value = page.text;
-    els.pageLabel.textContent = t('edit.pageOf')
-      .replace('__PAGE__', String(page.n))
-      .replace('__TOTAL__', String(pages.length));
+    updatePageLabel();
     els.prev.disabled = current === 0;
     els.next.disabled = current === pages.length - 1;
     els.submit.disabled = false;
@@ -191,6 +361,15 @@
       els.img.removeAttribute('src');
       els.noImage.hidden = false;
     });
+  }
+
+  function goToPage(index) {
+    if (!pages.length) return;
+    pages[current].text = els.text.value;
+    markReviewed(pages[current].n);
+    persistDraft();
+    showPage(index);
+    saveCloud();
   }
 
   function applyPlaceholder() {
@@ -238,11 +417,16 @@
     });
   }
 
+  function allPagesChecked() {
+    return pages.length > 0 && pages.every(function (p) { return reviewed[String(p.n)]; });
+  }
+
   function submitCorrected() {
     if (!pages.length) return;
-    var name = (els.name.value || '').trim();
+    var name = volunteerName();
     if (name.length < 2) {
       setStatus(t('msg.nameShort'), 'error');
+      els.name.focus();
       return;
     }
     if (!config || !config.submitOcrCorrectedUrl) {
@@ -250,29 +434,30 @@
       return;
     }
     pages[current].text = els.text.value;
+    markReviewed(pages[current].n);
     persistDraft();
+    if (!allPagesChecked()) {
+      setStatus(
+        t('edit.checkAllPages')
+          .replace('__DONE__', String(reviewedCount()))
+          .replace('__TOTAL__', String(pages.length)),
+        'error'
+      );
+      updatePageLabel();
+      return;
+    }
     var blob = new Blob([joinPages()], { type: 'text/plain;charset=utf-8' });
     var file = new File([blob], 'ocr-corrected.txt', { type: 'text/plain' });
     var form = new FormData();
+    form.append('stage', 'corrected');
     form.append('book_id', bookId);
     form.append('submitted_by', name);
+    form.append('last_page', String(pages[current].n));
+    form.append('reviewed', JSON.stringify(reviewedList()));
     form.append('file', file, 'ocr-corrected.txt');
     els.submit.disabled = true;
     setStatus(t('msg.uploading'));
-    fetch(config.submitOcrCorrectedUrl, {
-      method: 'POST',
-      headers: {
-        apikey: config.supabaseAnonKey,
-        Authorization: 'Bearer ' + config.supabaseAnonKey
-      },
-      body: form
-    })
-      .then(function (r) {
-        return r.json().then(function (body) {
-          if (!r.ok) throw new Error(body.error || t('msg.uploadHttpFailed').replace('__STATUS__', String(r.status)));
-          return body;
-        });
-      })
+    postForm(form)
       .then(function () {
         try { localStorage.removeItem(draftKey()); } catch (e) {}
         dirty = false;
@@ -289,31 +474,53 @@
   function bind() {
     els.prev.addEventListener('click', function () {
       if (!pages.length || els.prev.disabled) return;
-      pages[current].text = els.text.value;
-      showPage(current - 1);
+      goToPage(current - 1);
     });
     els.next.addEventListener('click', function () {
       if (!pages.length || els.next.disabled) return;
-      pages[current].text = els.text.value;
-      showPage(current + 1);
+      goToPage(current + 1);
     });
     els.text.addEventListener('input', function () {
       if (!pages.length) return;
       pages[current].text = els.text.value;
       scheduleSave();
     });
+    els.name.addEventListener('change', function () {
+      persistDraft();
+      if (volunteerName().length >= 2 && pages.length) saveCloud();
+    });
     els.submit.addEventListener('click', submitCorrected);
     window.addEventListener('keydown', function (ev) {
-      if (!pages.length || ev.target === els.text) return;
+      if (!pages.length || ev.target === els.text || ev.target === els.name) return;
       if (ev.key === 'ArrowLeft' && !els.prev.disabled) els.prev.click();
       if (ev.key === 'ArrowRight' && !els.next.disabled) els.next.click();
     });
     window.addEventListener('beforeunload', function (ev) {
-      if (!dirty) return;
+      if (!pages.length) return;
       persistDraft();
+      if (!dirty) return;
       ev.preventDefault();
       ev.returnValue = '';
     });
+  }
+
+  function readLocalDraft() {
+    try {
+      var raw = localStorage.getItem(draftKey());
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      return parsed;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function restoreName(local, cloud) {
+    var stored = '';
+    try { stored = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+    var name = volunteerName() || (local && local.name) || (cloud && cloud.submitted_by) || stored;
+    if (name) els.name.value = name;
   }
 
   applyPlaceholder();
@@ -358,27 +565,45 @@
     })
     .then(function (text) {
       pages = parsePages(text);
+      setProgress(0.92, t('edit.restoringProgress'));
+      var local = readLocalDraft();
+      return fetchProgress().then(function (cloud) {
+        return { local: local, cloud: cloud };
+      });
+    })
+    .then(function (saved) {
+      var local = saved.local;
+      var cloud = saved.cloud;
+      var cloudAt = cloud && cloud.updated_at ? Date.parse(cloud.updated_at) : 0;
+      if (cloudAt && isNaN(cloudAt)) cloudAt = 0;
+      var localAt = local && local.at ? Number(local.at) : 0;
       var restored = false;
-      try {
-        var raw = localStorage.getItem(draftKey());
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && parsed.pages) {
-            pages.forEach(function (p) {
-              var key = String(p.n);
-              if (Object.prototype.hasOwnProperty.call(parsed.pages, key)) {
-                p.text = parsed.pages[key];
-                restored = true;
-              }
-            });
-          }
-        }
-      } catch (e) {}
+      var startPage = 1;
+
+      if (cloud && cloud.text) {
+        restored = applyParsedPages(parsePages(cloud.text)) || restored;
+        applyReviewed(cloud.reviewed);
+        if (cloud.last_page) startPage = Number(cloud.last_page) || startPage;
+      }
+      if (local && local.pages && (!cloudAt || localAt >= cloudAt)) {
+        restored = applyPageMap(local.pages) || restored;
+        if (local.lastPage) startPage = Number(local.lastPage) || startPage;
+      }
+      if (local && local.reviewed) applyReviewed(local.reviewed);
+
+      restoreName(local, cloud);
       els.stage.hidden = true;
       els.workspace.classList.add('is-open');
-      showPage(0);
-      if (restored) setStatus(t('edit.draftRestored'), 'ok');
-      else setStatus(t('edit.ready'));
+      showPage(pageIndexForNumber(startPage));
+      persistDraft();
+      if (restored) {
+        setStatus(
+          t('edit.progressRestored').replace('__PAGE__', String(pages[current] ? pages[current].n : startPage)),
+          'ok'
+        );
+      } else {
+        setStatus(t('edit.ready'));
+      }
     })
     .catch(function (err) {
       fail(err.message || t('edit.loadFailed'));
