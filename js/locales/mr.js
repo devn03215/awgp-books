@@ -139,7 +139,7 @@ window.AWGP_BOOKS_I18N.mr = {
     translitLabel: 'लिहा',
     translitOn: 'इंग्रजी अक्षरे → __LANG__',
     translitOff: 'थेट __LANG__ लिहा',
-    translitHintOn: 'इंग्रजी अक्षरे लिहा — लिहिताच __LANG__ होईल. स्पेसने शब्द पूर्ण. aa = आ.',
+    translitHintOn: 'शब्द इंग्रजी अक्षरांत लिहा. यादीतून निवडा (टॅप किंवा 1–9), मग स्पेस.',
     translitHintOff: 'ABC = इंग्रजी. हिंदी, गुजराती किंवा मराठी निवडा तर इंग्रजी अक्षरांत लिहा.',
     translitUnavailable: 'टायपिंग मदत उघडली नाही. या भाषेसाठी फोन किंवा Windows कीबोर्ड वापरा.'
   }

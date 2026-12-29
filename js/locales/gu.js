@@ -139,7 +139,7 @@ window.AWGP_BOOKS_I18N.gu = {
     translitLabel: 'લખો',
     translitOn: 'અંગ્રેજી અક્ષર → __LANG__',
     translitOff: 'સીધા __LANG__ લખો',
-    translitHintOn: 'અંગ્રેજી અક્ષર લખો — લખતાં જ __LANG__ થશે. સ્પેસથી શબ્દ પૂરો. aa = આ.',
+    translitHintOn: 'શબ્દ અંગ્રેજી અક્ષરમાં લખો. યાદીમાંથી પસંદ કરો (ટૅપ અથવા 1–9), પછી સ્પેસ.',
     translitHintOff: 'ABC = અંગ્રેજી. હિન્દી, ગુજરાતી કે મરાઠી પસંદ કરો તો અંગ્રેજી અક્ષરથી લખો.',
     translitUnavailable: 'લખવાની મદદ ન ખુલી. આ ભાષા માટે ફોન અથવા Windows કીબોર્ડ વાપરો.'
   }

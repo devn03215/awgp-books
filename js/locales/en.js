@@ -139,7 +139,7 @@ window.AWGP_BOOKS_I18N.en = {
     translitLabel: 'Type as',
     translitOn: 'English letters → __LANG__',
     translitOff: 'Type __LANG__ directly',
-    translitHintOn: 'Type in English letters — they become __LANG__ as you type. Space ends the word. aa = आ.',
+    translitHintOn: 'Type the word in English letters. Pick from the list (tap or 1–9), then space.',
     translitHintOff: 'ABC = English. Choose Hindi, Gujarati, or Marathi to type in English letters.',
     translitUnavailable: 'Could not load typing help. Use your phone or Windows keyboard for this language.'
   }

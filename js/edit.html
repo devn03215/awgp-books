@@ -183,6 +183,39 @@
       border-bottom: 1px solid var(--border);
     }
     .translit-hint[hidden] { display: none !important; }
+    .translit-suggest {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+      max-height: 88px;
+      overflow: auto;
+    }
+    .translit-suggest[hidden] { display: none !important; }
+    .translit-typed {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .translit-suggest button {
+      font: inherit;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .translit-suggest button[aria-selected="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
     .page-img-wrap {
       flex: 1;
       overflow: auto;
@@ -269,18 +302,19 @@
         </label>
       </div>
       <p id="translit-hint" class="translit-hint" hidden></p>
+      <div id="translit-suggest" class="translit-suggest" hidden></div>
       <textarea id="page-text" spellcheck="false" lang="en" autocapitalize="off" autocomplete="off"></textarea>
     </section>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="locales/en.js?v=2026-12-29-ime"></script>
-  <script src="locales/hi.js?v=2026-12-29-ime"></script>
-  <script src="locales/gu.js?v=2026-12-29-ime"></script>
-  <script src="locales/mr.js?v=2026-12-29-ime"></script>
-  <script src="i18n.js?v=2026-12-29-ime"></script>
-  <script src="ime-rules.js?v=2026-12-29-ime"></script>
-  <script src="ime.js?v=2026-12-29-ime"></script>
-  <script src="ocr-editor.js?v=2026-12-29-ime"></script>
+  <script src="locales/en.js?v=2026-12-29-suggest"></script>
+  <script src="locales/hi.js?v=2026-12-29-suggest"></script>
+  <script src="locales/gu.js?v=2026-12-29-suggest"></script>
+  <script src="locales/mr.js?v=2026-12-29-suggest"></script>
+  <script src="i18n.js?v=2026-12-29-suggest"></script>
+  <script src="ime-rules.js?v=2026-12-29-suggest"></script>
+  <script src="ime.js?v=2026-12-29-suggest"></script>
+  <script src="ocr-editor.js?v=2026-12-29-suggest"></script>
 </body>
 </html>

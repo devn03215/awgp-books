@@ -134,7 +134,11 @@
     } catch (e) {}
     if (els.translitLang) els.translitLang.value = translitCode;
     if (!translitAttached && window.AWGP_IME && els.text) {
-      AWGP_IME.attach(els.text, currentTranslitCode);
+      AWGP_IME.attach(els.text, {
+        getLang: currentTranslitCode,
+        getSuggestEl: function () { return document.getElementById('translit-suggest'); },
+        fetchCandidates: fetchIndicCandidates
+      });
       translitAttached = true;
     }
     applyTranslitState();
@@ -223,6 +227,27 @@
         .replace('__TOTAL__', String(total)),
       kind || 'ok'
     );
+  }
+
+  function indicTransliterateUrl() {
+    if (config && config.indicTransliterateUrl) return config.indicTransliterateUrl;
+    if (!config || !config.supabaseUrl) return '';
+    return String(config.supabaseUrl).replace(/\/$/, '') + '/functions/v1/indic_transliterate';
+  }
+
+  function fetchIndicCandidates(text, lang) {
+    var base = indicTransliterateUrl();
+    if (!base || !text || !lang) return Promise.resolve([]);
+    var url = base +
+      (base.indexOf('?') >= 0 ? '&' : '?') +
+      'text=' + encodeURIComponent(text) +
+      '&lang=' + encodeURIComponent(lang);
+    return fetch(url, { headers: authHeaders() }).then(function (r) {
+      return r.json().then(function (body) {
+        if (!r.ok) return [];
+        return Array.isArray(body.candidates) ? body.candidates : [];
+      });
+    }).catch(function () { return []; });
   }
 
   function authHeaders() {
@@ -593,6 +618,7 @@
         translitCode = els.translitLang.value;
         try { localStorage.setItem(TRANSLIT_KEY, translitCode); } catch (e) {}
         applyTranslitState();
+        if (els.text) els.text.dispatchEvent(new Event('awgp-ime-reset'));
       });
     }
     window.addEventListener('beforeunload', function (ev) {

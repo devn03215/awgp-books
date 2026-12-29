@@ -139,7 +139,7 @@ window.AWGP_BOOKS_I18N.hi = {
     translitLabel: 'टाइप',
     translitOn: 'अंग्रेज़ी अक्षर → __LANG__',
     translitOff: 'सीधे __LANG__ लिखें',
-    translitHintOn: 'अंग्रेज़ी अक्षर लिखें — लिखते ही __LANG__ बन जाएगा। स्पेस से शब्द पूरा। aa = आ।',
+    translitHintOn: 'शब्द अंग्रेज़ी अक्षरों में लिखें। सूची से चुनें (टैप या 1–9), फिर स्पेस।',
     translitHintOff: 'ABC = अंग्रेज़ी। हिन्दी, गुजराती या मराठी चुनें तो अंग्रेज़ी अक्षर से लिखें।',
     translitUnavailable: 'टाइप मदद नहीं खुली। इस भाषा के लिए फ़ोन या Windows कीबोर्ड इस्तेमाल करें।'
   }
