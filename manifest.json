@@ -856,15 +856,16 @@
       "title": "HINR0812 MANHSTHITI BADALE TO PARISTHITI BADALE Re2014",
       "language": "hindi",
       "pages": 35,
-      "status": "needs_review",
+      "status": "corrected",
       "edit_online": true,
       "zip_name": "HINR0812-manhsthiti-badale-to-paristhiti-badale-re2014.zip",
       "storage_path": "hindi/HINR0812-manhsthiti-badale-to-paristhiti-badale-re2014.zip",
       "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/hindi/HINR0812-manhsthiti-badale-to-paristhiti-badale-re2014.zip?v=2026-10-21-01-51-58",
-      "updated_at": "2026-10-21",
-      "assigned_to": null,
+      "updated_at": "2026-12-29",
+      "assigned_to": "Viral",
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": "2026-12-29",
+      "corrected_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/hindi/d10348b6-f4be-48d5-a854-4d690feaf279/ocr-corrected.txt"
     },
     {
       "id": "773c3561-7268-468b-abef-302f35051022",
