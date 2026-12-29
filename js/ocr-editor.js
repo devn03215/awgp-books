@@ -56,7 +56,7 @@
   };
 
   var TRANSLIT_KEY = 'awgp-ocr-translit-lang';
-  var translitControl = null;
+  var translitAttached = false;
   var translitCode = '';
 
   function catalogUrl(file) {
@@ -102,48 +102,6 @@
     return code;
   }
 
-  function googleDestCode(code) {
-    if (!window.google || !google.elements || !google.elements.transliteration) return null;
-    var C = google.elements.transliteration.LanguageCode;
-    if (code === 'hi') return C.HINDI;
-    if (code === 'gu') return C.GUJARATI;
-    if (code === 'mr') return C.MARATHI;
-    return null;
-  }
-
-  function loadGoogleTransliteration() {
-    return new Promise(function (resolve, reject) {
-      if (window.google && google.elements && google.elements.transliteration) {
-        resolve();
-        return;
-      }
-      var autoload = encodeURIComponent(JSON.stringify({
-        modules: [{ name: 'elements', version: '1', packages: ['transliteration'] }]
-      }));
-      var s = document.createElement('script');
-      s.src = 'https://www.google.com/jsapi?autoload=' + autoload;
-      s.async = true;
-      s.onerror = function () { reject(new Error('jsapi')); };
-      var tries = 0;
-      s.onload = function () {
-        function wait() {
-          if (window.google && google.elements && google.elements.transliteration) {
-            resolve();
-            return;
-          }
-          tries += 1;
-          if (tries > 40) {
-            reject(new Error('jsapi'));
-            return;
-          }
-          setTimeout(wait, 50);
-        }
-        wait();
-      };
-      document.head.appendChild(s);
-    });
-  }
-
   function currentTranslitCode() {
     return (els.translitLang && els.translitLang.value) || translitCode || '';
   }
@@ -153,53 +111,17 @@
     translitCode = code;
     els.text.setAttribute('lang', code || 'en');
     if (els.translitWrap) els.translitWrap.hidden = false;
-    if (els.translitHint) {
-      els.translitHint.hidden = false;
-      if (!code) {
-        els.translitHint.textContent = t('edit.translitHintOff').replace('__LANG__', t('lang.hindi', 'Hindi'));
-      } else {
-        els.translitHint.textContent = t('edit.translitHintOn').replace('__LANG__', inputLangLabel(code));
-      }
-    }
-    if (!translitControl) return;
-    var dest = googleDestCode(code);
-    if (!code || !dest) {
-      translitControl.disableTransliteration();
+    if (!els.translitHint) return;
+    els.translitHint.hidden = false;
+    if (code && !(window.AWGP_IME && AWGP_IME.has(code))) {
+      els.translitHint.textContent = t('edit.translitUnavailable');
       return;
     }
-    try {
-      translitControl.setLanguagePair(
-        google.elements.transliteration.LanguageCode.ENGLISH,
-        dest
-      );
-    } catch (e) {}
-    translitControl.enableTransliteration();
-  }
-
-  function ensureTranslitControl(code) {
     if (!code) {
-      applyTranslitState();
-      return Promise.resolve();
+      els.translitHint.textContent = t('edit.translitHintOff').replace('__LANG__', t('lang.hindi', 'Hindi'));
+    } else {
+      els.translitHint.textContent = t('edit.translitHintOn').replace('__LANG__', inputLangLabel(code));
     }
-    return loadGoogleTransliteration().then(function () {
-      var dest = googleDestCode(code);
-      if (!dest) return;
-      if (!translitControl) {
-        translitControl = new google.elements.transliteration.TransliterationControl({
-          sourceLanguage: google.elements.transliteration.LanguageCode.ENGLISH,
-          destinationLanguage: [dest],
-          transliterationEnabled: true,
-          shortcutKey: 'ctrl+g'
-        });
-        translitControl.makeTransliteratable(['page-text']);
-      }
-      applyTranslitState();
-    }).catch(function () {
-      if (els.translitHint) {
-        els.translitHint.hidden = false;
-        els.translitHint.textContent = t('edit.translitUnavailable');
-      }
-    });
   }
 
   function setupTransliteration() {
@@ -211,8 +133,11 @@
       }
     } catch (e) {}
     if (els.translitLang) els.translitLang.value = translitCode;
+    if (!translitAttached && window.AWGP_IME && els.text) {
+      AWGP_IME.attach(els.text, currentTranslitCode);
+      translitAttached = true;
+    }
     applyTranslitState();
-    return ensureTranslitControl(translitCode);
   }
 
   function packageVersion() {
@@ -667,7 +592,7 @@
       els.translitLang.addEventListener('change', function () {
         translitCode = els.translitLang.value;
         try { localStorage.setItem(TRANSLIT_KEY, translitCode); } catch (e) {}
-        ensureTranslitControl(translitCode);
+        applyTranslitState();
       });
     }
     window.addEventListener('beforeunload', function (ev) {
