@@ -386,15 +386,16 @@
       "title": "GUJR0441 GAYATRINI PANCHVIDHI DAINIK SADHANA XXYYYY",
       "language": "gujarati",
       "pages": 33,
-      "status": "needs_review",
+      "status": "corrected",
       "edit_online": true,
       "zip_name": "GUJR0441-gayatrini-panchvidhi-dainik-sadhana-xxyyyy.zip",
       "storage_path": "gujarati/GUJR0441-gayatrini-panchvidhi-dainik-sadhana-xxyyyy.zip",
       "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/gujarati/GUJR0441-gayatrini-panchvidhi-dainik-sadhana-xxyyyy.zip?v=2026-07-08-15-10-43",
-      "updated_at": "2026-06-11",
-      "assigned_to": null,
+      "updated_at": "2026-12-30",
+      "assigned_to": "Viral",
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": "2026-12-30",
+      "corrected_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/gujarati/03b9d5b8-2811-40e7-910d-03a80a8e15d8/ocr-corrected.txt"
     },
     {
       "id": "1a7de03e-3051-425d-8ee9-566822692dbe",
