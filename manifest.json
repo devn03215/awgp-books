@@ -150,7 +150,8 @@
       "updated_at": "2026-07-08",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "90a4de02-10dd-4ca1-8f98-31015ea5c0b8",
@@ -210,7 +211,8 @@
       "updated_at": "2026-07-08",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "39cee9e4-c5af-49fa-9063-e61e8d480c03",
@@ -287,7 +289,8 @@
       "updated_at": "2026-07-08",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "c7786c9a-781f-4a20-b97b-4913c3ad381b",
@@ -410,7 +413,8 @@
       "updated_at": "2026-09-25",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "11e5b013-9973-402f-b15a-e484aa15ed25",
@@ -606,7 +610,8 @@
       "updated_at": "2026-12-26",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "a5db8fb4-586c-414f-bd77-e03d6c2d5024",
@@ -621,7 +626,8 @@
       "updated_at": "2026-12-26",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "971350be-e471-445e-a8bf-c90987b1f8b1",
@@ -636,7 +642,8 @@
       "updated_at": "2026-12-26",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "727870cc-eced-4503-ad34-d27ba6cc6c0b",
@@ -651,7 +658,8 @@
       "updated_at": "2026-12-26",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "955b1af4-5789-4da8-874b-e25d18465197",
@@ -666,7 +674,8 @@
       "updated_at": "2026-12-26",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "0090bfc7-2e7f-4063-89f1-38f56b53d228",
@@ -834,7 +843,8 @@
       "updated_at": "2026-10-21",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "c9b2a62a-bb0e-4b5a-9b08-d45aa2b263ea",
@@ -881,7 +891,8 @@
       "updated_at": "2026-10-21",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "b6bf1d70-b46f-4dbc-8a5b-2bbd8ba24cb7",
