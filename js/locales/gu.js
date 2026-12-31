@@ -16,7 +16,7 @@ window.AWGP_BOOKS_I18N.gu = {
     li4Html: 'માર્કર બરાબર એમ જ રાખો: પેજ <span class="mono">===== PAGE N =====</span> અને અધ્યાય/શીર્ષક <span class="mono">===== CHAPTER: Title =====</span> (નીચે <strong>Help</strong> જુઓ)।',
     li5Html: 'ટેક્સ્ટ સુધારો (ગુજરાતી / હિન્દી / મરાઠી માટે નીચે <strong>Help</strong> જુઓ — કંઈ ઇન્સ્ટૉલ કરવું નથી)।',
     li6Html: '<span class="mono">ocr-corrected.txt</span> તરીકે સાચવો।',
-    li7Html: 'આ પૃષ્ઠ પર તમારી ફાઇલ <strong>Upload</strong> કરો (કૉલમ <em>Submit corrected</em>) — ઇમેઇલની જરૂર નથી।'
+    li7Html: 'આ પૃષ્ઠ પર તમારી ફાઇલ <strong>Upload</strong> કરો (કૉલમ <em>Submit corrected</em>), અને <strong>પુરુષ</strong> કે <strong>સ્ત્રી</strong> અવાજ પસંદ કરો. તેથી પુસ્તક અને ઑડિયોબુક બને છે — ઇમેઇલની જરૂર નથી।'
   },
   help: {
     summary: 'મદદ — ગુજરાતી / હિન્દી / મરાઠી ટેક્સ્ટ કેવી રીતે સુધારવું (કંઈ ઇન્સ્ટૉલ નહીં)',
@@ -41,7 +41,7 @@ window.AWGP_BOOKS_I18N.gu = {
     saveTitle: '4. સાચવો અને અપલોડ કરો',
     save1Html: 'દરેક PAGE અને CHAPTER માર્કર પોતાની લાઇન પર, ઉપરના રૂપમાં રાખો.',
     save2Html: 'પૂરું થયા પછી <span class="mono">ocr-corrected.txt</span> તરીકે સાચવો।',
-    save3Html: 'આ પૃષ્ઠ પર, <strong>Submit corrected</strong> હેઠળ તમારું નામ લખો, ફાઇલ પસંદ કરો, અને <strong>Upload</strong> પર ક્લિક કરો।',
+    save3Html: 'આ પૃષ્ઠ પર, <strong>Submit corrected</strong> હેઠળ તમારું નામ લખો, ઑડિયોબુક માટે <strong>પુરુષ</strong> કે <strong>સ્ત્રી</strong> અવાજ પસંદ કરો, ફાઇલ પસંદ કરો, અને <strong>Upload</strong> પર ક્લિક કરો. તે જ ફાઇલથી પુસ્તક અને ઑડિયોબુક બને છે.',
     docsTitle: 'વૈકલ્પિક: Google Docs',
     docs1Html: '<a href="https://docs.google.com" target="_blank" rel="noopener">docs.google.com</a> પર જાઓ (મફત Google એકાઉન્ટ)।',
     docs2Html: '<span class="mono">ocr-draft.txt</span> ની બધી સામગ્રી નવા દસ્તાવેજમાં પેસ્ટ કરો।',
@@ -81,6 +81,12 @@ window.AWGP_BOOKS_I18N.gu = {
     pageLabel: 'પૃષ્ઠ __PAGE__',
     since: '__DATE__ થી',
     submitted: 'સબમિટ થયું ✓',
+    publishing: 'પુસ્તક અને ઑડિયો બની રહ્યાં છે…',
+    published: 'પ્રકાશિત ✓',
+    publishFailed: 'સબમિટ થયું — પ્રકાશન નિષ્ફળ',
+    voiceLabel: 'અવાજ',
+    voiceMale: 'પુરુષ',
+    voiceFemale: 'સ્ત્રી',
     uploadNotConfigured: 'અપલોડ કૉન્ફિગર થયેલ નથી',
     yourName: 'તમારું નામ',
     yourNameUploadAria: 'અપલોડ માટે તમારું નામ',
@@ -92,7 +98,7 @@ window.AWGP_BOOKS_I18N.gu = {
   },
   msg: {
     uploading: 'અપલોડ થઈ રહ્યું છે…',
-    uploaded: 'અપલોડ થયું — આભાર!',
+    uploaded: 'સબમિટ થયું — પુસ્તક અને ઑડિયોબુક બની રહ્યાં છે. આભાર!',
     uploadFailed: 'અપલોડ નિષ્ફળ ગયું।',
     saving: 'સાચવાઈ રહ્યું છે…',
     saved: 'સાચવ્યું — આભાર!',
@@ -134,7 +140,7 @@ window.AWGP_BOOKS_I18N.gu = {
     pageSavedCloud: 'પૃષ્ઠ __PAGE__ સાચવાયું · __DONE__/__TOTAL__ જોયા',
     cloudSaveFailed: 'ક્લાઉડ પર સાચવી શકાયું નહીં. કામ આ ઉપકરણ પર હજુ છે.',
     checkAllPages: 'સબમિટ કરતા પહેલાં દરેક પૃષ્ઠ જુઓ (__DONE__/__TOTAL__ થયા).',
-    ready: 'આ પૃષ્ઠ સુધારો, પછી પછીનું. દરેક પૃષ્ઠ પછી આખું પુસ્તક સબમિટ કરો.',
+    ready: 'આ પૃષ્ઠ સુધારો, પછી પછીનું. પુરુષ કે સ્ત્રી અવાજ પસંદ કરો, પછી દરેક પૃષ્ઠ જોયા પછી આખું પુસ્તક સબમિટ કરો.',
     missingBook: 'પુસ્તક id નથી। વોલન્ટિયર યાદીમાંથી આ પૃષ્ઠ ખોલો।',
     bookNotFound: 'આ પુસ્તક યાદીમાં નથી।',
     notEnabled: 'ઑનલાઇન સુધારો હાલ ફક્ત યાદીમાં ચિહ્નિત નમૂના પુસ્તકો પર છે।',

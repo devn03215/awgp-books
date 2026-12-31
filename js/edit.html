@@ -103,6 +103,22 @@
       color: var(--fg);
       font-size: 14px;
     }
+    .voice-pick {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .voice-pick label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--fg);
+      font-weight: 600;
+      cursor: pointer;
+    }
     .stage { padding: 16px; max-width: 1100px; margin: 0 auto; flex: 1; }
     .stage[hidden] { display: none !important; }
     .progress-wrap {
@@ -268,6 +284,11 @@
     </div>
     <div class="submit-row">
       <input id="volunteer-name" type="text" maxlength="120" autocomplete="name" data-i18n-placeholder="table.yourName" placeholder="Your name" />
+      <span class="voice-pick" role="group" aria-label="Audiobook voice">
+        <span data-i18n="table.voiceLabel">Voice</span>
+        <label><input type="radio" name="voice-gender" value="male" checked /> <span data-i18n="table.voiceMale">Male</span></label>
+        <label><input type="radio" name="voice-gender" value="female" /> <span data-i18n="table.voiceFemale">Female</span></label>
+      </span>
       <button type="button" class="btn" id="submit-btn" data-i18n="edit.submit" disabled>Submit book</button>
     </div>
     <span id="save-status" class="status-line"></span>
@@ -308,13 +329,13 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="locales/en.js?v=2026-12-29-suggest"></script>
-  <script src="locales/hi.js?v=2026-12-29-suggest"></script>
-  <script src="locales/gu.js?v=2026-12-29-suggest"></script>
-  <script src="locales/mr.js?v=2026-12-29-suggest"></script>
-  <script src="i18n.js?v=2026-12-29-suggest"></script>
-  <script src="ime-rules.js?v=2026-12-29-suggest"></script>
-  <script src="ime.js?v=2026-12-29-suggest"></script>
-  <script src="ocr-editor.js?v=2026-12-29-suggest"></script>
+  <script src="locales/en.js?v=2026-12-31-publish"></script>
+  <script src="locales/hi.js?v=2026-12-31-publish"></script>
+  <script src="locales/gu.js?v=2026-12-31-publish"></script>
+  <script src="locales/mr.js?v=2026-12-31-publish"></script>
+  <script src="i18n.js?v=2026-12-31-publish"></script>
+  <script src="ime-rules.js?v=2026-12-31-publish"></script>
+  <script src="ime.js?v=2026-12-31-publish"></script>
+  <script src="ocr-editor.js?v=2026-12-31-publish"></script>
 </body>
 </html>

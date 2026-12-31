@@ -215,6 +215,22 @@
       font-weight: 600;
       color: var(--ok);
     }
+    .voice-pick {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .voice-pick label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--fg);
+      font-weight: 600;
+      cursor: pointer;
+    }
     .help {
       background: var(--card);
       border-radius: 14px;
@@ -465,10 +481,10 @@
 
     <footer data-i18n="chrome.footer">All World Gayatri Pariwar · AWGP Books</footer>
   </div>
-  <script src="js/locales/en.js?v=2026-12-31-markers"></script>
-  <script src="js/locales/hi.js?v=2026-12-31-markers"></script>
-  <script src="js/locales/gu.js?v=2026-12-31-markers"></script>
-  <script src="js/locales/mr.js?v=2026-12-31-markers"></script>
+  <script src="js/locales/en.js?v=2026-12-31-publish"></script>
+  <script src="js/locales/hi.js?v=2026-12-31-publish"></script>
+  <script src="js/locales/gu.js?v=2026-12-31-publish"></script>
+  <script src="js/locales/mr.js?v=2026-12-31-publish"></script>
   <script src="js/i18n.js"></script>
   <script>
     (function () {
@@ -587,10 +603,28 @@
         });
       }
 
+      function submitBadgeLabel(submission) {
+        var pub = submission && submission.publish_status;
+        if (pub === 'queued' || pub === 'publishing') return t('table.publishing');
+        if (pub === 'published') return t('table.published');
+        if (pub === 'failed') return t('table.publishFailed');
+        return t('table.submitted');
+      }
+
+      function voicePickHtml(bookId) {
+        return '<div class="voice-pick" role="group" aria-label="' + esc(t('table.voiceLabel')) + '">' +
+          '<span>' + esc(t('table.voiceLabel')) + '</span>' +
+          '<label><input type="radio" name="voice-gender-' + esc(bookId) + '" value="male" checked /> ' +
+          esc(t('table.voiceMale')) + '</label>' +
+          '<label><input type="radio" name="voice-gender-' + esc(bookId) + '" value="female" /> ' +
+          esc(t('table.voiceFemale')) + '</label>' +
+          '</div>';
+      }
+
       function submitCellHtml(b, pick) {
         var submission = submissionsByBook[b.id];
         if (submission) {
-          return '<span class="submitted-badge">' + esc(t('table.submitted')) + '</span><br>' +
+          return '<span class="submitted-badge">' + esc(submitBadgeLabel(submission)) + '</span><br>' +
             '<span class="mono">' + esc(submission.submitted_by) + '</span>' +
             '<br><span class="mono">' + esc(formatDate(submission.submitted_at)) + '</span>';
         }
@@ -606,6 +640,7 @@
 
         return '<div class="upload-form" data-book-id="' + esc(b.id) + '">' +
           '<input type="text" class="upload-name" placeholder="' + esc(t('table.yourName')) + '" maxlength="120" value="' + esc(defaultName) + '" aria-label="' + esc(t('table.yourNameUploadAria')) + '" />' +
+          voicePickHtml(b.id) +
           '<label class="upload-file-label">' +
           '<input type="file" class="upload-file upload-file-hidden" accept=".txt,text/plain" aria-label="ocr-corrected.txt" />' +
           '<span class="upload-file-text">' + esc(t('table.chooseFile')) + '</span>' +
@@ -711,13 +746,21 @@
       }
 
       function fetchSubmissions() {
-        var url = config.supabaseUrl.replace(/\/$/, '') +
-          '/rest/v1/book_ocr_submissions?select=book_id,submitted_by,submitted_at,storage_path';
-        return fetch(url, { headers: supabaseHeaders(), cache: 'no-store' })
-          .then(function (r) {
-            if (r.status === 404 || r.status === 400) return [];
+        var base = config.supabaseUrl.replace(/\/$/, '') +
+          '/rest/v1/book_ocr_submissions?select=';
+        var full = base + 'book_id,submitted_by,submitted_at,storage_path,publish_status,voice_gender';
+        var basic = base + 'book_id,submitted_by,submitted_at,storage_path';
+        function load(url) {
+          return fetch(url, { headers: supabaseHeaders(), cache: 'no-store' }).then(function (r) {
+            if (r.status === 404 || r.status === 400) return null;
             if (!r.ok) throw new Error(t('msg.loadSubmissionsFailed').replace('__STATUS__', String(r.status)));
             return r.json();
+          });
+        }
+        return load(full)
+          .then(function (rows) {
+            if (rows) return rows;
+            return load(basic).then(function (fallback) { return fallback || []; });
           })
           .then(function (rows) {
             submissionsByBook = {};
@@ -728,6 +771,12 @@
           .catch(function () {
             submissionsByBook = {};
           });
+      }
+
+      function selectedVoice(form) {
+        var checked = form && form.querySelector('input[name^="voice-gender"]:checked');
+        if (checked && checked.value === 'female') return 'female';
+        return 'male';
       }
 
       function uploadCorrected(bookId, name, file, btn) {
@@ -745,6 +794,7 @@
         var form = new FormData();
         form.append('book_id', bookId);
         form.append('submitted_by', trimmed);
+        form.append('voice_gender', selectedVoice(btn.closest('.upload-form')));
         form.append('file', file, file.name || 'ocr-corrected.txt');
         return fetch(config.submitOcrCorrectedUrl, {
           method: 'POST',

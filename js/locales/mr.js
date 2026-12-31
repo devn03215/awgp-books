@@ -16,7 +16,7 @@ window.AWGP_BOOKS_I18N.mr = {
     li4Html: 'मार्कर अगदी तसेच ठेवा: पृष्ठ <span class="mono">===== PAGE N =====</span> आणि अध्याय/शीर्षक <span class="mono">===== CHAPTER: Title =====</span> (खाली <strong>Help</strong> पहा).',
     li5Html: 'मजकूर दुरुस्त करा (गुजराती / हिंदी / मराठी साठी खाली <strong>Help</strong> पहा — काहीही इन्स्टॉल करण्याची गरज नाही)।',
     li6Html: '<span class="mono">ocr-corrected.txt</span> म्हणून जतन करा।',
-    li7Html: 'या पृष्ठावर तुमची फाइल <strong>Upload</strong> करा (स्तंभ <em>Submit corrected</em>) — ईमेलची गरज नाही।'
+    li7Html: 'या पृष्ठावर तुमची फाइल <strong>Upload</strong> करा (स्तंभ <em>Submit corrected</em>), आणि <strong>पुरुष</strong> किंवा <strong>स्त्री</strong> आवाज निवडा. त्यामुळे पुस्तक आणि ऑडिओबुक तयार होते — ईमेलची गरज नाही।'
   },
   help: {
     summary: 'मदत — गुजराती / हिंदी / मराठी मजकूर कसा दुरुस्त करायचा (काहीही इन्स्टॉल नाही)',
@@ -41,7 +41,7 @@ window.AWGP_BOOKS_I18N.mr = {
     saveTitle: '4. जतन करा आणि अपलोड करा',
     save1Html: 'प्रत्येक PAGE आणि CHAPTER मार्कर स्वतःच्या ओळीवर, वर दिलेल्या रूपात ठेवा.',
     save2Html: 'पूर्ण झाल्यावर <span class="mono">ocr-corrected.txt</span> म्हणून जतन करा।',
-    save3Html: 'या पृष्ठावर, <strong>Submit corrected</strong> अंतर्गत तुमचे नाव लिहा, फाइल निवडा, आणि <strong>Upload</strong> वर क्लिक करा।',
+    save3Html: 'या पृष्ठावर, <strong>Submit corrected</strong> अंतर्गत तुमचे नाव लिहा, ऑडिओबुकसाठी <strong>पुरुष</strong> किंवा <strong>स्त्री</strong> आवाज निवडा, फाइल निवडा, आणि <strong>Upload</strong> वर क्लिक करा. त्याच फाइलवरून पुस्तक आणि ऑडिओबुक तयार होते.',
     docsTitle: 'पर्यायी: Google Docs',
     docs1Html: '<a href="https://docs.google.com" target="_blank" rel="noopener">docs.google.com</a> वर जा (मोफत Google खाते)।',
     docs2Html: '<span class="mono">ocr-draft.txt</span> ची सर्व सामग्री नवीन दस्तऐवजात पेस्ट करा।',
@@ -81,6 +81,12 @@ window.AWGP_BOOKS_I18N.mr = {
     pageLabel: 'पृष्ठ __PAGE__',
     since: '__DATE__ पासून',
     submitted: 'सबमिट झाले ✓',
+    publishing: 'पुस्तक आणि ऑडिओ तयार होत आहे…',
+    published: 'प्रकाशित ✓',
+    publishFailed: 'सबमिट झाले — प्रकाशन अयशस्वी',
+    voiceLabel: 'आवाज',
+    voiceMale: 'पुरुष',
+    voiceFemale: 'स्त्री',
     uploadNotConfigured: 'अपलोड कॉन्फिगर केलेले नाही',
     yourName: 'तुमचे नाव',
     yourNameUploadAria: 'अपलोडसाठी तुमचे नाव',
@@ -92,7 +98,7 @@ window.AWGP_BOOKS_I18N.mr = {
   },
   msg: {
     uploading: 'अपलोड होत आहे…',
-    uploaded: 'अपलोड झाले — धन्यवाद!',
+    uploaded: 'सबमिट झाले — पुस्तक आणि ऑडिओबुक तयार होत आहे. धन्यवाद!',
     uploadFailed: 'अपलोड अयशस्वी।',
     saving: 'जतन होत आहे…',
     saved: 'जतन झाले — धन्यवाद!',
@@ -134,7 +140,7 @@ window.AWGP_BOOKS_I18N.mr = {
     pageSavedCloud: 'पृष्ठ __PAGE__ जतन झाले · __DONE__/__TOTAL__ तपासले',
     cloudSaveFailed: 'क्लाउडवर जतन झाले नाही. काम या उपकरणावर अजून आहे.',
     checkAllPages: 'सबमिट करण्यापूर्वी प्रत्येक पृष्ठ पाहा (__DONE__/__TOTAL__ झाले).',
-    ready: 'हे पृष्ठ दुरुस्त करा, मग पुढील. प्रत्येक पृष्ठानंतर संपूर्ण पुस्तक सबमिट करा.',
+    ready: 'हे पृष्ठ दुरुस्त करा, मग पुढील. पुरुष किंवा स्त्री आवाज निवडा, मग प्रत्येक पृष्ठ तपासल्यानंतर संपूर्ण पुस्तक सबमिट करा.',
     missingBook: 'पुस्तक id नाही। स्वयंसेवक यादीतून हे पृष्ठ उघडा।',
     bookNotFound: 'हे पुस्तक यादीत नाही।',
     notEnabled: 'ऑनलाइन दुरुस्ती सध्या फक्त यादीत चिन्हांकित नमुना पुस्तकांवर आहे।',

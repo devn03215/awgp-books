@@ -16,7 +16,7 @@ window.AWGP_BOOKS_I18N.en = {
     li4Html: 'Keep markers exactly: page <span class="mono">===== PAGE N =====</span> and chapter/title <span class="mono">===== CHAPTER: Title =====</span> (see <strong>Help</strong>).',
     li5Html: 'Fix the text (see <strong>Help</strong> below for Gujarati / Hindi / Marathi — no install needed).',
     li6Html: 'Save as <span class="mono">ocr-corrected.txt</span>.',
-    li7Html: '<strong>Upload</strong> your file on this page (column <em>Submit corrected</em>) — no email needed.'
+    li7Html: '<strong>Upload</strong> your file on this page (column <em>Submit corrected</em>), and choose a <strong>male</strong> or <strong>female</strong> voice. That publishes the book and creates the audiobook — no email needed.'
   },
   help: {
     summary: 'Help — how to fix Gujarati / Hindi / Marathi text (nothing to install)',
@@ -41,7 +41,7 @@ window.AWGP_BOOKS_I18N.en = {
     saveTitle: '4. Save and upload',
     save1Html: 'Keep every PAGE and CHAPTER marker on its own line, in the form above.',
     save2Html: 'When finished, save as <span class="mono">ocr-corrected.txt</span>.',
-    save3Html: 'On this page, under <strong>Submit corrected</strong>, enter your name, choose the file, and click <strong>Upload</strong>.',
+    save3Html: 'On this page, under <strong>Submit corrected</strong>, enter your name, choose <strong>Male</strong> or <strong>Female</strong> for the audiobook, choose the file, and click <strong>Upload</strong>. The book and audiobook are created from that file.',
     docsTitle: 'Optional: Google Docs',
     docs1Html: 'Go to <a href="https://docs.google.com" target="_blank" rel="noopener">docs.google.com</a> (free Google account).',
     docs2Html: 'Paste all of <span class="mono">ocr-draft.txt</span> into a new document.',
@@ -81,6 +81,12 @@ window.AWGP_BOOKS_I18N.en = {
     pageLabel: 'Page __PAGE__',
     since: 'since __DATE__',
     submitted: 'Submitted ✓',
+    publishing: 'Creating book & audio…',
+    published: 'Published ✓',
+    publishFailed: 'Submitted — publish failed',
+    voiceLabel: 'Voice',
+    voiceMale: 'Male',
+    voiceFemale: 'Female',
     uploadNotConfigured: 'Upload not configured',
     yourName: 'Your name',
     yourNameUploadAria: 'Your name for upload',
@@ -92,7 +98,7 @@ window.AWGP_BOOKS_I18N.en = {
   },
   msg: {
     uploading: 'Uploading…',
-    uploaded: 'Uploaded — thank you!',
+    uploaded: 'Submitted — the book and audiobook are being created. Thank you!',
     uploadFailed: 'Upload failed.',
     saving: 'Saving…',
     saved: 'Saved — thanks!',
@@ -134,7 +140,7 @@ window.AWGP_BOOKS_I18N.en = {
     pageSavedCloud: 'Page __PAGE__ saved · __DONE__/__TOTAL__ checked',
     cloudSaveFailed: 'Could not save to the cloud. Your work is still on this device.',
     checkAllPages: 'Check every page before submitting (__DONE__/__TOTAL__ done).',
-    ready: 'Fix this page, then Next. Submit the book when every page is checked.',
+    ready: 'Fix this page, then Next. Choose a male or female voice, then Submit the book when every page is checked.',
     missingBook: 'Missing book id. Open this page from the volunteer list.',
     bookNotFound: 'That book is not on the volunteer list.',
     notEnabled: 'Online editing is only on for the sample books marked on the volunteer list.',

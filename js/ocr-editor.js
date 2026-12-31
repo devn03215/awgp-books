@@ -33,6 +33,7 @@
   var reviewed = {};
   var cloudSaveChain = Promise.resolve();
   var NAME_KEY = 'awgp-ocr-volunteer-name';
+  var VOICE_KEY = 'awgp-ocr-voice-gender';
 
   var els = {
     title: document.getElementById('book-title'),
@@ -530,6 +531,22 @@
     return pages.length > 0 && pages.every(function (p) { return reviewed[String(p.n)]; });
   }
 
+  function selectedVoice() {
+    var checked = document.querySelector('input[name="voice-gender"]:checked');
+    if (checked && checked.value === 'female') return 'female';
+    return 'male';
+  }
+
+  function restoreVoice() {
+    var stored = '';
+    try { stored = localStorage.getItem(VOICE_KEY) || ''; } catch (e) {}
+    var gender = stored === 'female' ? 'female' : 'male';
+    var radios = document.querySelectorAll('input[name="voice-gender"]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].checked = radios[i].value === gender;
+    }
+  }
+
   function submitCorrected() {
     if (!pages.length) return;
     var name = volunteerName();
@@ -563,6 +580,7 @@
     form.append('submitted_by', name);
     form.append('last_page', String(pages[current].n));
     form.append('reviewed', JSON.stringify(reviewedList()));
+    form.append('voice_gender', selectedVoice());
     form.append('file', file, 'ocr-corrected.txt');
     els.submit.disabled = true;
     setStatus(t('msg.uploading'));
@@ -605,6 +623,12 @@
       if (volunteerName().length >= 2 && pages.length) saveCloud();
     });
     els.submit.addEventListener('click', submitCorrected);
+    document.querySelectorAll('input[name="voice-gender"]').forEach(function (radio) {
+      radio.addEventListener('change', function () {
+        try { localStorage.setItem(VOICE_KEY, selectedVoice()); } catch (e) {}
+      });
+    });
+    restoreVoice();
     window.addEventListener('keydown', function (ev) {
       if (!pages.length) return;
       if (ev.target === els.name) return;
