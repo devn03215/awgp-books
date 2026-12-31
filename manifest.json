@@ -369,6 +369,22 @@
       "completed_at": "2026-09-21"
     },
     {
+      "id": "c6a8ea89-a47e-4242-b3c3-ba636f2a6ff6",
+      "code": "GUJR0214_BAL_SANSKAR_SHALAO_AVI_RITE_CHALAVO_XXYYYY",
+      "title": "GUJR0214 BAL SANSKAR SHALAO AVI RITE CHALAVO XXYYYY",
+      "language": "gujarati",
+      "pages": 25,
+      "status": "needs_review",
+      "zip_name": "GUJR0214-bal-sanskar-shalao-avi-rite-chalavo-xxyyyy.zip",
+      "storage_path": "gujarati/GUJR0214-bal-sanskar-shalao-avi-rite-chalavo-xxyyyy.zip",
+      "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/gujarati/GUJR0214-bal-sanskar-shalao-avi-rite-chalavo-xxyyyy.zip?v=2026-12-31-15-17-46",
+      "updated_at": "2026-12-31",
+      "assigned_to": null,
+      "claimed_at": null,
+      "completed_at": null,
+      "edit_online": true
+    },
+    {
       "id": "a5602421-7eec-453c-9bd7-b360ea528366",
       "code": "GUJR0254_BHAV_SAMVEDNAONI_GANGOTRI_XX2008",
       "title": "GUJR0254 BHAV SAMVEDNAONI GANGOTRI XX2008",
@@ -535,7 +551,8 @@
       "updated_at": "2026-09-14",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "3ab5687b-a46e-4572-8ec4-5b0f0f86657b",
@@ -550,7 +567,8 @@
       "updated_at": "2026-09-14",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "4b7f9408-d16c-4663-99d5-49dd2e1a2007",
@@ -565,7 +583,8 @@
       "updated_at": "2026-09-14",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "1d8c4e3f-d5ad-43a7-9cc1-cd69895e7163",
@@ -580,7 +599,8 @@
       "updated_at": "2026-09-14",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "1ce4ad31-110c-4761-91b6-b41719ec9fca",
@@ -907,7 +927,8 @@
       "updated_at": "2026-10-21",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "ab98cde3-14c4-4627-90e5-a8c421d4e112",
@@ -922,7 +943,8 @@
       "updated_at": "2026-10-21",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "592b9b0d-f103-43ea-abf0-a4d317cd87a0",
@@ -937,7 +959,8 @@
       "updated_at": "2026-10-21",
       "assigned_to": null,
       "claimed_at": null,
-      "completed_at": null
+      "completed_at": null,
+      "edit_online": true
     },
     {
       "id": "f13ba089-e9be-4381-913c-9f1bdc476676",
@@ -1060,6 +1083,22 @@
       "completed_at": null
     },
     {
+      "id": "4f8510ca-c6ee-43ce-bec9-3018ddf0ed89",
+      "code": "MRTP0521_MANTR_NAVHE_UCHCHARAN_1st2013",
+      "title": "MRTP0521 MANTR NAVHE UCHCHARAN 1st2013",
+      "language": "marathi",
+      "pages": 20,
+      "status": "needs_review",
+      "zip_name": "MRTP0521-mantr-navhe-uchcharan-1st2013.zip",
+      "storage_path": "marathi/MRTP0521-mantr-navhe-uchcharan-1st2013.zip",
+      "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/marathi/MRTP0521-mantr-navhe-uchcharan-1st2013.zip?v=2026-12-31-15-20-07",
+      "updated_at": "2026-12-31",
+      "assigned_to": null,
+      "claimed_at": null,
+      "completed_at": null,
+      "edit_online": true
+    },
+    {
       "id": "0251f80e-f1dc-4ac8-923d-3d97bd3749af",
       "code": "MRTR0898_NAVASRUJANA_NIMITT_MAHAKALACHI_TAYARI_XX2010",
       "title": "MRTR0898 NAVASRUJANA NIMITT MAHAKALACHI TAYARI XX2010",
@@ -1074,6 +1113,22 @@
       "assigned_to": null,
       "claimed_at": null,
       "completed_at": null
+    },
+    {
+      "id": "850a52d9-d1dd-4777-8f84-a8fe6bda25af",
+      "code": "MRTR1292_SHIVABHISHEK_XXYYYY",
+      "title": "MRTR1292 SHIVABHISHEK XXYYYY",
+      "language": "marathi",
+      "pages": 17,
+      "status": "needs_review",
+      "zip_name": "MRTR1292-shivabhishek-xxyyyy.zip",
+      "storage_path": "marathi/MRTR1292-shivabhishek-xxyyyy.zip",
+      "download_url": "https://awgp-r2-media.awgp.workers.dev/ocr-review/marathi/MRTR1292-shivabhishek-xxyyyy.zip?v=2026-12-31-15-14-04",
+      "updated_at": "2026-12-31",
+      "assigned_to": null,
+      "claimed_at": null,
+      "completed_at": null,
+      "edit_online": true
     }
   ]
 }

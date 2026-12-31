@@ -881,7 +881,7 @@
             if (!r.ok) throw new Error(t('msg.configMissing'));
             return r.json();
           }),
-          fetch('manifest.json?v=2026-12-31-samples', { cache: 'no-store' }).then(function (r) {
+          fetch('manifest.json?v=2026-12-31-clean', { cache: 'no-store' }).then(function (r) {
             if (!r.ok) throw new Error(t('msg.manifestMissing'));
             return r.json();
           })
