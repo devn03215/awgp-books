@@ -212,7 +212,7 @@
       "assigned_to": null,
       "claimed_at": null,
       "completed_at": null,
-      "edit_online": true
+      "edit_online": false
     },
     {
       "id": "39cee9e4-c5af-49fa-9063-e61e8d480c03",
@@ -290,7 +290,7 @@
       "assigned_to": null,
       "claimed_at": null,
       "completed_at": null,
-      "edit_online": true
+      "edit_online": false
     },
     {
       "id": "c7786c9a-781f-4a20-b97b-4913c3ad381b",
