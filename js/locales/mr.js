@@ -49,6 +49,7 @@ window.AWGP_BOOKS_I18N.mr = {
     docs4Html: '<strong>File → Download → Plain text (.txt)</strong>, नंतर नाव बदलून <span class="mono">ocr-corrected.txt</span> ठेवा।'
   },
   status: {
+    filterLabel: 'स्थिती',
     needs_review: 'समीक्षा आवश्यक',
     in_review: 'समीक्षेत',
     corrected: 'दुरुस्त',
@@ -94,7 +95,7 @@ window.AWGP_BOOKS_I18N.mr = {
     upload: 'अपलोड',
     save: 'जतन करा',
     empty: 'अद्याप कोणतीही पुस्तके सूचीबद्ध नाहीत। अॅडमिन येथे पॅकेजेस जोडतील।',
-    emptyFilterHtml: 'या भाषा फिल्टरशी कोणतेही पुस्तक जुळत नाही। वर <strong>सर्व</strong> किंवा दुसरी भाषा निवडा।'
+    emptyFilterHtml: 'या फिल्टरशी कोणतेही पुस्तक जुळत नाही। भाषा किंवा स्थितीसाठी वर <strong>सर्व</strong> निवडा।'
   },
   msg: {
     uploading: 'अपलोड होत आहे…',

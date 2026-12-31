@@ -313,6 +313,18 @@
       margin-bottom: 16px;
       box-shadow: 0 2px 16px rgba(0,0,0,.06);
     }
+    .filter-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      align-items: center;
+    }
     .filter-label {
       font-size: 12px;
       font-weight: 600;
@@ -481,10 +493,10 @@
 
     <footer data-i18n="chrome.footer">All World Gayatri Pariwar · AWGP Books</footer>
   </div>
-  <script src="js/locales/en.js?v=2026-12-31-publish"></script>
-  <script src="js/locales/hi.js?v=2026-12-31-publish"></script>
-  <script src="js/locales/gu.js?v=2026-12-31-publish"></script>
-  <script src="js/locales/mr.js?v=2026-12-31-publish"></script>
+  <script src="js/locales/en.js?v=2026-12-31-status"></script>
+  <script src="js/locales/hi.js?v=2026-12-31-status"></script>
+  <script src="js/locales/gu.js?v=2026-12-31-status"></script>
+  <script src="js/locales/mr.js?v=2026-12-31-status"></script>
   <script src="js/i18n.js"></script>
   <script>
     (function () {
@@ -497,6 +509,8 @@
       var picksByBook = {};
       var submissionsByBook = {};
       var languageFilter = sessionStorage.getItem('awgp-books-lang-filter') || 'all';
+      var statusFilter = sessionStorage.getItem('awgp-books-status-filter') || 'all';
+      var STATUS_FILTERS = ['needs_review', 'in_review', 'corrected', 'published'];
 
       function esc(s) {
         return String(s || '').replace(/[&<>"']/g, function (c) {
@@ -551,29 +565,66 @@
         return out.sort();
       }
 
+      function bookStatus(b) {
+        return effectiveStatus(b, picksByBook[b.id]);
+      }
+
+      function matchesLanguage(b) {
+        if (languageFilter === 'all') return true;
+        return String(b.language || '').toLowerCase() === languageFilter;
+      }
+
+      function matchesStatus(b) {
+        if (statusFilter === 'all') return true;
+        return bookStatus(b) === statusFilter;
+      }
+
       function filteredBooks(books) {
-        if (languageFilter === 'all') return books || [];
         return (books || []).filter(function (b) {
-          return String(b.language || '').toLowerCase() === languageFilter;
+          return matchesLanguage(b) && matchesStatus(b);
         });
       }
 
-      function renderFilters(manifest) {
-        var books = manifest.books || [];
+      function languageChips(books) {
         var langs = uniqueLanguages(books);
-        var visible = filteredBooks(books);
         var chips = '<button type="button" class="filter-btn' + (languageFilter === 'all' ? ' active' : '') +
-          '" data-lang="all">' + esc(t('lang.all')) + ' <span class="filter-n">(' + books.length + ')</span></button>';
+          '" data-filter="lang" data-value="all">' + esc(t('lang.all')) +
+          ' <span class="filter-n">(' + books.length + ')</span></button>';
         langs.forEach(function (lang) {
           var count = books.filter(function (b) {
             return String(b.language || '').toLowerCase() === lang;
           }).length;
           chips += '<button type="button" class="filter-btn' + (languageFilter === lang ? ' active' : '') +
-            '" data-lang="' + esc(lang) + '">' + esc(languageLabel(lang)) +
+            '" data-filter="lang" data-value="' + esc(lang) + '">' + esc(languageLabel(lang)) +
             ' <span class="filter-n">(' + count + ')</span></button>';
         });
-        return '<div class="filter-bar">' +
-          '<span class="filter-label">' + esc(t('lang.filterLabel')) + '</span>' + chips +
+        return chips;
+      }
+
+      function statusChips(books) {
+        var inLang = (books || []).filter(matchesLanguage);
+        var chips = '<button type="button" class="filter-btn' + (statusFilter === 'all' ? ' active' : '') +
+          '" data-filter="status" data-value="all">' + esc(t('lang.all')) +
+          ' <span class="filter-n">(' + inLang.length + ')</span></button>';
+        STATUS_FILTERS.forEach(function (st) {
+          var count = inLang.filter(function (b) { return bookStatus(b) === st; }).length;
+          chips += '<button type="button" class="filter-btn' + (statusFilter === st ? ' active' : '') +
+            '" data-filter="status" data-value="' + esc(st) + '">' +
+            esc(t('status.' + st, st)) +
+            ' <span class="filter-n">(' + count + ')</span></button>';
+        });
+        return chips;
+      }
+
+      function renderFilters(manifest) {
+        var books = manifest.books || [];
+        var visible = filteredBooks(books);
+        return '<div class="filter-bar"><div class="filter-groups">' +
+          '<div class="filter-row"><span class="filter-label">' + esc(t('lang.filterLabel')) + '</span>' +
+          languageChips(books) + '</div>' +
+          '<div class="filter-row"><span class="filter-label">' + esc(t('status.filterLabel')) + '</span>' +
+          statusChips(books) + '</div>' +
+          '</div>' +
           '<span class="filter-summary">' + esc(
             t('lang.showing')
               .replace('__VISIBLE__', String(visible.length))
@@ -596,8 +647,15 @@
       function bindFilterHandlers() {
         document.querySelectorAll('.filter-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            languageFilter = btn.getAttribute('data-lang') || 'all';
-            sessionStorage.setItem('awgp-books-lang-filter', languageFilter);
+            var kind = btn.getAttribute('data-filter');
+            var value = btn.getAttribute('data-value') || 'all';
+            if (kind === 'status') {
+              statusFilter = value;
+              sessionStorage.setItem('awgp-books-status-filter', statusFilter);
+            } else {
+              languageFilter = value;
+              sessionStorage.setItem('awgp-books-lang-filter', languageFilter);
+            }
             refreshContent();
           });
         });

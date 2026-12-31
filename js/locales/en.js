@@ -49,6 +49,7 @@ window.AWGP_BOOKS_I18N.en = {
     docs4Html: '<strong>File → Download → Plain text (.txt)</strong>, rename to <span class="mono">ocr-corrected.txt</span>.'
   },
   status: {
+    filterLabel: 'Status',
     needs_review: 'Needs review',
     in_review: 'In review',
     corrected: 'Corrected',
@@ -94,7 +95,7 @@ window.AWGP_BOOKS_I18N.en = {
     upload: 'Upload',
     save: 'Save',
     empty: 'No books listed yet. An admin will add packages here.',
-    emptyFilterHtml: 'No books match this language filter. Choose <strong>All</strong> or another language above.'
+    emptyFilterHtml: 'No books match these filters. Choose <strong>All</strong> for language or status.'
   },
   msg: {
     uploading: 'Uploading…',
