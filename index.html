@@ -244,7 +244,7 @@
       margin: 18px 0 8px;
     }
     .help-body h3:first-child { margin-top: 16px; }
-    .help-body ol { margin: 0; padding-left: 20px; }
+    .help-body ol, .help-body ul { margin: 0; padding-left: 20px; }
     .help-body li { margin: 8px 0; }
     .help-body a { color: #0a84ff; }
     .help-note {
@@ -402,7 +402,7 @@
         <li data-i18n-html="steps.li1Html">Pick a book with status <em>Needs review</em> — enter your name under <strong>Picked up by</strong> and click <strong>Save</strong> so others know you are working on it.</li>
         <li data-i18n-html="steps.li2Html">Download the book zip (contains page images + <span class="mono">ocr-draft.txt</span>), or use <strong>Edit online</strong> on the sample books.</li>
         <li data-i18n="steps.li3">Open images alongside the draft text and fix OCR mistakes.</li>
-        <li data-i18n-html="steps.li4Html">Keep page markers exactly: <span class="mono">===== PAGE N =====</span></li>
+        <li data-i18n-html="steps.li4Html">Keep markers exactly: page <span class="mono">===== PAGE N =====</span> and chapter/title <span class="mono">===== CHAPTER: Title =====</span> (see <strong>Help</strong>).</li>
         <li data-i18n-html="steps.li5Html">Fix the text (see <strong>Help</strong> below for Gujarati / Hindi / Marathi — no install needed).</li>
         <li data-i18n-html="steps.li6Html">Save as <span class="mono">ocr-corrected.txt</span>.</li>
         <li data-i18n-html="steps.li7Html"><strong>Upload</strong> your file on this page (column <em>Submit corrected</em>) — no email needed.</li>
@@ -438,9 +438,17 @@
           <a href="https://www.google.com/intl/gu/inputtools/try/" target="_blank" rel="noopener">google.com/intl/gu/inputtools/try</a>
         </p>
 
-        <h3 data-i18n="help.saveTitle">3. Save and upload</h3>
+        <h3 data-i18n="help.markersTitle">3. Markers (page, chapter, title)</h3>
+        <p data-i18n="help.markersIntro">Lines that start and end with ===== are markers, not book text. Keep the English words PAGE and CHAPTER. Only the title after the colon is in the book language.</p>
+        <ul>
+          <li data-i18n-html="help.markersPageHtml"><strong>Page</strong> — <span class="mono">===== PAGE 1 =====</span> (then PAGE 2, PAGE 3, …). Keep each line exactly; do not change the number or the word PAGE.</li>
+          <li data-i18n-html="help.markersChapterHtml"><strong>Chapter / title</strong> — <span class="mono">===== CHAPTER: Title =====</span>. Use this for a chapter, section, or printed heading. Put the real title after the colon, e.g. <span class="mono">===== CHAPTER: भूमिका =====</span>. Keep the word CHAPTER in English. If a heading is missing this line, add it; if the title is wrong, fix only the words after the colon.</li>
+        </ul>
+        <p class="help-note" data-i18n="help.markersOnly">Do not add other marker names such as TITLE or PART. Headings use CHAPTER only.</p>
+
+        <h3 data-i18n="help.saveTitle">4. Save and upload</h3>
         <ol>
-          <li data-i18n-html="help.save1Html">Keep every page marker exactly as-is: <span class="mono">===== PAGE 1 =====</span></li>
+          <li data-i18n-html="help.save1Html">Keep every PAGE and CHAPTER marker on its own line, in the form above.</li>
           <li data-i18n-html="help.save2Html">When finished, save as <span class="mono">ocr-corrected.txt</span>.</li>
           <li data-i18n-html="help.save3Html">On this page, under <strong>Submit corrected</strong>, enter your name, choose the file, and click <strong>Upload</strong>.</li>
         </ol>
@@ -457,10 +465,10 @@
 
     <footer data-i18n="chrome.footer">All World Gayatri Pariwar · AWGP Books</footer>
   </div>
-  <script src="js/locales/en.js"></script>
-  <script src="js/locales/hi.js"></script>
-  <script src="js/locales/gu.js"></script>
-  <script src="js/locales/mr.js"></script>
+  <script src="js/locales/en.js?v=2026-12-31-markers"></script>
+  <script src="js/locales/hi.js?v=2026-12-31-markers"></script>
+  <script src="js/locales/gu.js?v=2026-12-31-markers"></script>
+  <script src="js/locales/mr.js?v=2026-12-31-markers"></script>
   <script src="js/i18n.js"></script>
   <script>
     (function () {
